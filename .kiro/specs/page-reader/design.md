@@ -32,7 +32,8 @@ The Read_Route is the only server code. All state lives in the browser. The rout
 ## Files
 
 ```
-app/api/read-page/route.ts      POST handler
+app/api/read-page/route.ts      thin POST wrapper (route files may only export handlers and config)
+lib/readRoute.ts                handleReadPage(request, deps): the route logic, testable
 app/scan/page.tsx               scan flow container (client component)
 components/CaptureStep.tsx      file inputs, privacy notice, sample button
 components/RowVerifier.tsx      list of rows, counts, Save
