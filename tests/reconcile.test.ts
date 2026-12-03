@@ -156,13 +156,21 @@ describe("reconcile", () => {
 });
 
 describe("sample page", () => {
-  it("shows the deliberate mismatch the demo is meant to show", () => {
+  it("shows a mismatch that points at the reading the demo wants checked", () => {
     const reading = readingSchema.parse(
       JSON.parse(readFileSync(new URL("../public/samples/sample-page-1.json", import.meta.url), "utf8")),
     );
     const rows = reading.rows.map((r, i) => ({ ...r, id: `s${i}` }));
     expect(netSum(rows)).toBe(6465);
     const result = reconcile(rows, reading.pageTotalSen);
-    expect(result).toMatchObject({ status: "mismatch", totalSen: 9565, netSen: 6465, differenceSen: 3100 });
+    // Auntie Mei's "8.90" is the doubtful amount (confidence 0.62); the page says 7.90.
+    expect(result).toMatchObject({
+      status: "mismatch",
+      totalSen: 6365,
+      netSen: 6465,
+      differenceSen: -100,
+      likely: { rowId: "s2", reason: "digit-misread", fix: { type: "set-amount", amountSen: 790 } },
+    });
+    expect(reading.rows[2].customerName).toBe("Auntie Mei");
   });
 });

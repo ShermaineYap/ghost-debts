@@ -25,7 +25,7 @@ Commit after each numbered group. Run `npm test` before each commit.
 - [x] 4. Reconcile
   - [x] 4.1 `lib/reconcile.ts`: `netSum`, `applyFix`, `reconcile` with the scoring in the design.
     - _Requirements: 6.1 to 6.6, 6.8_
-  - [x] 4.2 Property tests: mismatch iff net differs; difference field; the likely row's fix reconciles; one perturbed row on a consistent page gives a working fix; input not mutated. Unit test pinning the sample page result (net 6465, total 9565, difference 3100).
+  - [x] 4.2 Property tests: mismatch iff net differs; difference field; the likely row's fix reconciles; one perturbed row on a consistent page gives a working fix; input not mutated. Unit test pinning the sample page result (net 6465, total 6365, difference -100, likely row Auntie Mei, fix RM 7.90). The sample total was changed from 9565 to 6365 (JSON and SVG) so the demo has a clear culprit.
     - _Requirements: 6.2, 6.3, 6.5, 6.7, 6.8_
 
 - [x] 5. Screens

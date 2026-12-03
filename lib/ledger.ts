@@ -173,3 +173,17 @@ export function clearSamplePages(store: KeyValueStore | null): ClearResult {
   if (removed === 0) return { ok: true, removed: 0 };
   return replacePages(store, kept) ? { ok: true, removed } : { ok: false };
 }
+
+// ---- customer page addresses -------------------------------------------------
+
+/** Path of a customer's page. The id is the URL-encoded name key. */
+export const customerPath = (key: string): string => `/customer/${encodeURIComponent(key)}`;
+
+/** Reads the id from the address. Malformed percent-encoding is returned as it came, never thrown. */
+export function decodeCustomerId(id: string): string {
+  try {
+    return decodeURIComponent(id);
+  } catch {
+    return id;
+  }
+}

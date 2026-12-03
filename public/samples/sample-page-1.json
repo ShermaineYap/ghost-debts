@@ -10,5 +10,5 @@
     { "date": "3/12", "customerName": "Auntie Mei", "item": "sabun", "amountSen": 1275, "isPayment": false, "nameConfidence": 0.88, "amountConfidence": 0.85 },
     { "date": "3/12", "customerName": "Abang Roslan", "item": "bayar", "amountSen": 2000, "isPayment": true, "nameConfidence": 0.78, "amountConfidence": 0.9 }
   ],
-  "pageTotalSen": 9565
+  "pageTotalSen": 6365
 }

@@ -344,3 +344,26 @@ describe("clearing sample pages", () => {
     expect(clearSamplePages(null)).toEqual({ ok: false });
   });
 });
+
+describe("customer addresses", () => {
+  it("round-trips any name key through the address", async () => {
+    const { customerPath, decodeCustomerId } = await import("@/lib/ledger");
+    fc.assert(
+      fc.property(fc.string({ unit: "grapheme", maxLength: 30 }), (name) => {
+        const key = nameKey(name);
+        const path = customerPath(key);
+        expect(path.startsWith("/customer/")).toBe(true);
+        expect(path.slice("/customer/".length)).toMatch(/^[A-Za-z0-9\-_.!~*'()%]*$/);
+        expect(decodeCustomerId(path.slice("/customer/".length))).toBe(key);
+      }),
+    );
+  });
+
+  it("does not throw on malformed percent-encoding", async () => {
+    const { decodeCustomerId } = await import("@/lib/ledger");
+    fc.assert(fc.property(fc.string({ unit: "binary" }), (s) => {
+      expect(typeof decodeCustomerId(s)).toBe("string");
+    }));
+    expect(decodeCustomerId("%E0%A4%A")).toBe("%E0%A4%A");
+  });
+});

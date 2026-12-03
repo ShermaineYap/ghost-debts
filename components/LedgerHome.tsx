@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { clearSamplePages, customers, isSettled, sortCustomers, type Customer } from "@/lib/ledger";
+import { clearSamplePages, customerPath, customers, isSettled, sortCustomers, type Customer } from "@/lib/ledger";
 import { formatRm } from "@/lib/money";
 import { browserStore } from "@/lib/storage";
 import { notifyLedgerChanged, useLedger } from "./useLedger";
@@ -10,14 +10,12 @@ import { notifyLedgerChanged, useLedger } from "./useLedger";
 const link =
   "inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-3 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300";
 
-export const customerHref = (c: Pick<Customer, "key">) => `/customer/${encodeURIComponent(c.key)}`;
-
 function Entry({ c }: { c: Customer }) {
   const settled = isSettled(c);
   return (
     <li>
       <Link
-        href={customerHref(c)}
+        href={customerPath(c.key)}
         className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-zinc-600 px-4 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
       >
         <span className="font-medium">{c.name}</span>

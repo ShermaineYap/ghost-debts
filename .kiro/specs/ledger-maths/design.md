@@ -114,7 +114,7 @@ Add `formatSignedRm(sen)`: `formatRm(abs)` with a leading `-` when negative. Use
 
 ### Sample page and reconcile
 
-The sample page's written total is 9565. Its rows net to 6465 (debts 9465 less payments 3000), so the demo shows a mismatch of RM 31.00, as the page-reader design intended. No change to the sample is needed; a test pins the expected result so the demo keeps working.
+The sample page used to write a total of 9565 (RM 95.65), RM 31.00 above its rows, so the pointer had no clear culprit. The total is now 6365 (RM 63.65, in both the JSON and the SVG), RM 1.00 below the rows' net of 6465, as if one reading were a ringgit too high. The pointer then lands on Auntie Mei's RM 8.90 (the least certain amount) and suggests RM 7.90. A test pins this.
 
 ## Error handling
 
