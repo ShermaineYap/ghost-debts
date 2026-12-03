@@ -71,7 +71,7 @@ describe("saveConfirmedPage", () => {
   it("appends to earlier pages", () => {
     const store = new FakeStore();
     saveConfirmedPage([row()], new Set(), store, { makeId: () => "a" });
-    saveConfirmedPage([row({ id: "r2" })], new Set(), store, { makeId: () => "b" });
+    saveConfirmedPage([row({ id: "r2", amountSen: 999 })], new Set(), store, { makeId: () => "b" });
     const read = readPages(store);
     expect(read.ok && read.pages.map((p) => p.pageId)).toEqual(["a", "b"]);
   });
@@ -83,7 +83,7 @@ describe("saveConfirmedPage", () => {
     store.setItem = () => {
       throw new Error("quota");
     };
-    const result = saveConfirmedPage([row({ id: "r2" })], new Set(), store);
+    const result = saveConfirmedPage([row({ id: "r2", amountSen: 999 })], new Set(), store);
     expect(result).toEqual({ ok: false, reason: "storage" });
     expect(store.data.get(KEYS.pages)).toBe(before);
   });

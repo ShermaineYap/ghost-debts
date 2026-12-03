@@ -108,7 +108,7 @@ Add `formatSignedRm(sen)`: `formatRm(abs)` with a leading `-` when negative. Use
 
 ### UI
 
-`LedgerHome` reads the raw string for `gd:pages` through `useSyncExternalStore` (stable snapshot is a string), parses it with `readPages`-equivalent logic, derives customers with `useMemo`. Sections: "Still owed" (with total), "Laid to rest" (a collapsed `<details>` is not used; a plain list), an empty state, a read-error state. "Clear sample pages" uses `window.confirm`, then `clearSamplePages(store)` in `lib/storage.ts` (read, filter, one write), then dispatches the `gd-change` event so the list refreshes. `ReconcileCard` renders a `ReconcileResult` with icon + text.
+`LedgerHome` reads the raw string for `gd:pages` through `useSyncExternalStore` (stable snapshot is a string), parses it with `readPages`-equivalent logic, derives customers with `useMemo`. Sections: "Still owed" (with total), "Laid to rest" (a collapsed `<details>` is not used; a plain list), an empty state, a read-error state. "Clear sample pages" uses `window.confirm`, then `clearSamplePages(store)` in `lib/ledger.ts` (read, filter, one write through `replacePages` in `lib/storage.ts`), then dispatches the `gd-change` event so the list refreshes. `ReconcileCard` renders a `ReconcileResult` with icon + text.
 
 `RowVerifier` computes `reconcile(state.rows, pageTotalSen)` and renders `ReconcileCard` above the sticky Save footer area. `RowVerifier` receives `pageTotalSen` as a new prop; `ScanFlow` passes `page.reading.pageTotalSen`. `ScanFlow` maps the new `duplicate` reason to a message.
 

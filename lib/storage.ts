@@ -115,3 +115,8 @@ export function appendPage(store: KeyValueStore | null, page: StoredPage): boole
   if (!current.ok) return false;
   return write(store, KEYS.pages, JSON.stringify([...current.pages, page]));
 }
+
+/** Replaces all saved pages with a single write. Returns false and changes nothing on failure. */
+export function replacePages(store: KeyValueStore | null, pages: readonly StoredPage[]): boolean {
+  return write(store, KEYS.pages, JSON.stringify(pages));
+}

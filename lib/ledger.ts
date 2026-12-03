@@ -1,10 +1,10 @@
 import { canSave, type CellKey } from "./haunt";
 import type { VerifyRow, StoredPage, StoredRow } from "./schema";
-import { appendPage, type KeyValueStore } from "./storage";
+import { appendPage, readPages, replacePages, type KeyValueStore } from "./storage";
 
 export type SaveResult =
   | { ok: true; saved: number }
-  | { ok: false; reason: "unresolved" | "storage" };
+  | { ok: false; reason: "unresolved" | "duplicate" | "storage" };
 
 export interface SaveOptions {
   isSample?: boolean;
@@ -26,7 +26,8 @@ export function toStoredRows(rows: readonly VerifyRow[]): StoredRow[] {
 
 /**
  * The only function that writes read rows to the ledger. It refuses while any
- * haunted cell is unresolved, before touching storage.
+ * haunted cell is unresolved, and refuses a page that is already saved, before
+ * writing anything.
  * `rows` must already exclude rows the owner deleted.
  */
 export function saveConfirmedPage(
@@ -36,6 +37,9 @@ export function saveConfirmedPage(
   options: SaveOptions = {},
 ): SaveResult {
   if (!canSave(rows, resolved)) return { ok: false, reason: "unresolved" };
+  const current = readPages(store);
+  if (!current.ok) return { ok: false, reason: "storage" };
+  if (isDuplicatePage(current.pages, rows)) return { ok: false, reason: "duplicate" };
   const page: StoredPage = {
     pageId: (options.makeId ?? (() => crypto.randomUUID()))(),
     savedAt: (options.now ?? new Date()).toISOString(),
@@ -123,4 +127,49 @@ export function sortCustomers(list: readonly Customer[]): Customer[] {
 /** The ledger after saving one more page. Inputs are not modified. */
 export function applyPage(pages: readonly StoredPage[], page: StoredPage): StoredPage[] {
   return [...pages, page];
+}
+
+// ---- the same page twice ---------------------------------------------------
+
+interface FingerprintRow {
+  date: string | null;
+  customerName: string;
+  item: string | null;
+  amountSen: number;
+  isPayment: boolean;
+}
+
+/**
+ * Identifies a page by what is written on it. Ignores row ids, row order, and
+ * letter case and spaces in names, so a re-scan of the same page matches.
+ */
+export function pageFingerprint(rows: readonly FingerprintRow[]): string {
+  const lines = rows.map((r) =>
+    JSON.stringify([r.date?.trim() ?? null, nameKey(r.customerName), r.item?.trim() ?? null, r.amountSen, r.isPayment]),
+  );
+  return JSON.stringify(lines.sort());
+}
+
+export function isDuplicatePage(pages: readonly StoredPage[], rows: readonly FingerprintRow[]): boolean {
+  const wanted = pageFingerprint(rows);
+  return pages.some((p) => pageFingerprint(p.rows) === wanted);
+}
+
+// ---- sample pages -----------------------------------------------------------
+
+/** Pages the owner really saved: every page not marked as a sample, in order. */
+export function withoutSamples(pages: readonly StoredPage[]): StoredPage[] {
+  return pages.filter((p) => !p.isSample);
+}
+
+export type ClearResult = { ok: true; removed: number } | { ok: false };
+
+/** Removes sample pages with one write. Does not write when the ledger cannot be read. */
+export function clearSamplePages(store: KeyValueStore | null): ClearResult {
+  const current = readPages(store);
+  if (!current.ok) return { ok: false };
+  const kept = withoutSamples(current.pages);
+  const removed = current.pages.length - kept.length;
+  if (removed === 0) return { ok: true, removed: 0 };
+  return replacePages(store, kept) ? { ok: true, removed } : { ok: false };
 }

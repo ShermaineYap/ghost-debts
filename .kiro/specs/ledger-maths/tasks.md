@@ -14,12 +14,12 @@ Commit after each numbered group. Run `npm test` before each commit.
   - [x] 2.2 Property tests: nameKey idempotent and case/space-invariant; balance equals debts minus payments and matches `customers`; balances sum to the net of all rows; `applyPage` leaves other customers alone and changes present ones by their page net; `sortCustomers` order.
     - _Requirements: 1.2, 1.3, 2.2, 2.3, 3.2, 3.3_
 
-- [ ] 3. Refuse the same page twice, clear samples
-  - [ ] 3.1 `pageFingerprint`, `isDuplicatePage`, `withoutSamples` in `lib/ledger.ts`; `saveConfirmedPage` refuses with `duplicate` before any write.
+- [x] 3. Refuse the same page twice, clear samples
+  - [x] 3.1 `pageFingerprint`, `isDuplicatePage`, `withoutSamples` in `lib/ledger.ts`; `saveConfirmedPage` refuses with `duplicate` before any write.
     - _Requirements: 5.1, 5.2, 9.5_
-  - [ ] 3.2 `clearSamplePages(store)` in `lib/storage.ts`: one write, no write when unreadable.
+  - [x] 3.2 `replacePages` in `lib/storage.ts` (one write) and `clearSamplePages(store)` in `lib/ledger.ts`: no write when unreadable. It lives in the ledger module because `storage.ts` must not import `ledger.ts`.
     - _Requirements: 9.2, 9.3, 9.4_
-  - [ ] 3.3 Property and unit tests: second save refused with shuffled rows, new ids and re-cased names, store unchanged; different content both save; sample savable again after clearing; clear keeps order and writes once.
+  - [x] 3.3 Property and unit tests: second save refused with shuffled rows, new ids and re-cased names, store unchanged; different content both save; sample savable again after clearing; clear keeps order and writes once.
     - _Requirements: 5.3, 5.4, 5.6, 9.2 to 9.5_
 
 - [ ] 4. Reconcile

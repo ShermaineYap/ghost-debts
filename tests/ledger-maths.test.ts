@@ -188,3 +188,159 @@ describe("sortCustomers", () => {
     );
   });
 });
+
+// ---- same page twice and sample clearing ---------------------------------
+
+import { clearSamplePages, isDuplicatePage, pageFingerprint, withoutSamples } from "@/lib/ledger";
+import { saveConfirmedPage } from "@/lib/ledger";
+import { KEYS, readPages, type KeyValueStore } from "@/lib/storage";
+import type { VerifyRow } from "@/lib/schema";
+
+class FakeStore implements KeyValueStore {
+  data = new Map<string, string>();
+  writes = 0;
+  getItem(k: string) {
+    return this.data.get(k) ?? null;
+  }
+  setItem(k: string, v: string) {
+    this.writes++;
+    this.data.set(k, v);
+  }
+}
+
+const verifyRowsArb = fc
+  .array(
+    fc.record({
+      date: fc.option(fc.constantFrom("1/12", "2/12"), { nil: null }),
+      customerName: fc.oneof(variant, fc.string({ minLength: 1, maxLength: 8 }).filter((s) => s.trim() !== "")),
+      item: fc.option(fc.string({ maxLength: 8 }), { nil: null }),
+      amountSen: fc.integer({ min: 0, max: 1_000_000 }),
+      isPayment: fc.boolean(),
+      nameConfidence: fc.double({ min: 0.8, max: 1, noNaN: true }),
+      amountConfidence: fc.double({ min: 0.8, max: 1, noNaN: true }),
+    }),
+    { minLength: 1, maxLength: 8 },
+  )
+  .map((rows) => rows.map((r, i): VerifyRow => ({ ...r, id: `a${i}` })));
+
+const recase = (rows: VerifyRow[], flip: boolean): VerifyRow[] =>
+  rows.map((r, i) => ({
+    ...r,
+    id: `b${i}`,
+    customerName: flip ? ` ${r.customerName.toUpperCase().replace(/\s+/g, "  ")} ` : r.customerName,
+  }));
+
+describe("saving the same page twice", () => {
+  it("is refused the second time, even re-scanned with new ids, order and name spacing", () => {
+    fc.assert(
+      fc.property(verifyRowsArb, fc.boolean(), fc.boolean(), (rows, flip, reverse) => {
+        const store = new FakeStore();
+        const first = saveConfirmedPage(rows, new Set(), store, { makeId: () => "p1" });
+        expect(first).toEqual({ ok: true, saved: rows.length });
+        const stored = store.data.get(KEYS.pages);
+        const writes = store.writes;
+        const again = recase(reverse ? [...rows].reverse() : rows, flip);
+        const second = saveConfirmedPage(again, new Set(), store, { makeId: () => "p2" });
+        expect(second).toEqual({ ok: false, reason: "duplicate" });
+        expect(store.data.get(KEYS.pages)).toBe(stored);
+        expect(store.writes).toBe(writes);
+      }),
+      { numRuns: 300 },
+    );
+  });
+
+  it("accepts a page whose content differs", () => {
+    fc.assert(
+      fc.property(verifyRowsArb, fc.integer({ min: 1, max: 1000 }), (rows, delta) => {
+        const store = new FakeStore();
+        expect(saveConfirmedPage(rows, new Set(), store).ok).toBe(true);
+        const changed = rows.map((r, i) => (i === 0 ? { ...r, amountSen: r.amountSen + delta } : r));
+        expect(pageFingerprint(changed)).not.toBe(pageFingerprint(rows));
+        expect(saveConfirmedPage(changed, new Set(), store).ok).toBe(true);
+        const read = readPages(store);
+        expect(read.ok && read.pages).toHaveLength(2);
+      }),
+    );
+  });
+
+  it("detects a duplicate against any earlier page, not only the last", () => {
+    const store = new FakeStore();
+    const a = [{ ...verifyRow("a", 100) }];
+    const b = [{ ...verifyRow("b", 200) }];
+    saveConfirmedPage(a, new Set(), store);
+    saveConfirmedPage(b, new Set(), store);
+    expect(saveConfirmedPage(a, new Set(), store)).toEqual({ ok: false, reason: "duplicate" });
+    const read = readPages(store);
+    expect(read.ok && isDuplicatePage(read.pages, a)).toBe(true);
+  });
+
+  it("lets the sample page be saved again after the samples are cleared", () => {
+    const store = new FakeStore();
+    const rows = [verifyRow("s", 500)];
+    expect(saveConfirmedPage(rows, new Set(), store, { isSample: true }).ok).toBe(true);
+    expect(saveConfirmedPage(rows, new Set(), store, { isSample: true })).toEqual({ ok: false, reason: "duplicate" });
+    expect(clearSamplePages(store)).toEqual({ ok: true, removed: 1 });
+    expect(saveConfirmedPage(rows, new Set(), store, { isSample: true }).ok).toBe(true);
+  });
+
+  it("reports a storage error, not a duplicate, when saved pages cannot be read", () => {
+    const store = new FakeStore();
+    store.data.set(KEYS.pages, "not json");
+    expect(saveConfirmedPage([verifyRow("x", 1)], new Set(), store)).toEqual({ ok: false, reason: "storage" });
+    expect(store.writes).toBe(0);
+  });
+});
+
+function verifyRow(id: string, amountSen: number): VerifyRow {
+  return {
+    id, date: "1/12", customerName: "Kak Lina", item: "gula", amountSen, isPayment: false,
+    nameConfidence: 0.9, amountConfidence: 0.9,
+  };
+}
+
+describe("clearing sample pages", () => {
+  it("withoutSamples keeps exactly the non-sample pages in order", () => {
+    fc.assert(
+      fc.property(pagesArb, (pages) => {
+        const kept = withoutSamples(pages);
+        expect(kept).toEqual(pages.filter((p) => !p.isSample));
+        expect(kept.every((p) => !p.isSample)).toBe(true);
+      }),
+    );
+  });
+
+  it("removes samples with one write and keeps the rest unchanged", () => {
+    fc.assert(
+      fc.property(pagesArb, (pages) => {
+        const store = new FakeStore();
+        store.data.set(KEYS.pages, JSON.stringify(pages));
+        // Reading parses with zod, which trims names; compare in that view.
+        const before = readPages(store);
+        if (!before.ok) throw new Error("generated pages must be readable");
+        const result = clearSamplePages(store);
+        const removed = pages.filter((p) => p.isSample).length;
+        expect(result).toEqual({ ok: true, removed });
+        expect(store.writes).toBe(removed > 0 ? 1 : 0);
+        const read = readPages(store);
+        expect(read.ok && read.pages).toEqual(before.pages.filter((p) => !p.isSample));
+      }),
+    );
+  });
+
+  it("leaves data alone when the write fails or the data is unreadable", () => {
+    const sample = { pageId: "s", savedAt: "x", isSample: true, rows: [] };
+    const store = new FakeStore();
+    store.data.set(KEYS.pages, JSON.stringify([sample]));
+    store.setItem = () => {
+      throw new Error("quota");
+    };
+    expect(clearSamplePages(store)).toEqual({ ok: false });
+    expect(store.data.get(KEYS.pages)).toBe(JSON.stringify([sample]));
+
+    const broken = new FakeStore();
+    broken.data.set(KEYS.pages, "{oops");
+    expect(clearSamplePages(broken)).toEqual({ ok: false });
+    expect(broken.writes).toBe(0);
+    expect(clearSamplePages(null)).toEqual({ ok: false });
+  });
+});
