@@ -1,0 +1,13 @@
+date,customerName,item,amountSen,isPayment
+22/11,Zul,maggi,1550,false
+22/11,Zul,bayar,5000,true
+22/11,Abang Din,beras 5kg,1765,false
+23/11,Devi,beras 5kg,465,false
+23/11,Siti,sabun,1700,false
+23/11,Siti,ikan bilis,650,false
+24/11,Rahim,bayar,3000,true
+24/11,Abang Din,sabun,300,false
+24/11,Mak Jah,roti,750,false
+25/11,Rahim,telur,1470,false
+25/11,Kak Yah,telur,1950,false
+TOTAL,,,2600,

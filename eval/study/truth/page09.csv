@@ -1,0 +1,10 @@
+date,customerName,item,amountSen,isPayment
+7/11,Ah Seng,bayar,1500,true
+7/11,Kak Ani,sardin,963,false
+7/11,Pak Mail,minyak,316,false
+8/11,Kak Ani,bayar,1000,true
+8/11,Zul,minyak,2250,false
+8/11,Faizal,bayar,3000,true
+9/11,Pak Mail,maggi,1430,false
+9/11,Pak Mail,susu,850,false
+TOTAL,,,309,

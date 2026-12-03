@@ -1,0 +1,9 @@
+date,customerName,item,amountSen,isPayment
+9/11,Kumar,bayar,1500,true
+9/11,Rahim,gula,2416,false
+9/11,Abang Din,maggi,1500,false
+10/11,Pak Mail,ikan bilis,3492,false
+10/11,Ah Seng,teh,2100,false
+10/11,Rahim,gas,1100,false
+11/11,Pak Mail,maggi,1698,false
+11/11,Rahim,kopi,2355,false

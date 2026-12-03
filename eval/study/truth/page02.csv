@@ -1,0 +1,9 @@
+date,customerName,item,amountSen,isPayment
+3/11,Kak Yah,tepung,4342,false
+3/11,Kak Ani,maggi,1650,false
+3/11,Rahim,ikan bilis,2500,false
+4/11,Cik Nor,roti,1890,false
+4/11,Devi,sardin,2900,false
+4/11,Ah Seng,gula,600,false
+5/11,Ah Seng,sabun,1250,false
+5/11,Kak Ani,bayar,3000,true

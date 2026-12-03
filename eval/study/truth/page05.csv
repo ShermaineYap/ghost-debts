@@ -1,0 +1,10 @@
+date,customerName,item,amountSen,isPayment
+19/11,Kak Yah,maggi,117,false
+19/11,Rahim,bayar,2000,true
+19/11,Kak Yah,susu,1650,false
+20/11,Kumar,minyak,700,false
+20/11,Zul,kopi,2600,false
+20/11,Cik Nor,gula,1934,false
+21/11,Devi,gula,1325,false
+21/11,Mei Ling,gula,150,false
+21/11,Kak Yah,gas,1748,false

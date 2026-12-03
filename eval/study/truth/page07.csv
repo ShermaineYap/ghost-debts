@@ -1,0 +1,12 @@
+date,customerName,item,amountSen,isPayment
+20/11,Abang Din,minyak,1311,false
+20/11,Kumar,maggi,2500,false
+20/11,Kumar,telur,2600,false
+21/11,Faizal,maggi,2100,false
+21/11,Ah Keong,sabun,2550,false
+21/11,Devi,sardin,400,false
+22/11,Ah Seng,susu,2723,false
+22/11,Devi,sabun,1573,false
+22/11,Uncle Lim,kopi,2445,false
+23/11,Pak Mail,beras 5kg,2100,false
+23/11,Mak Jah,sardin,2646,false

@@ -1,0 +1,1719 @@
+{
+  "summary": {
+    "pages": 9,
+    "rows": 79,
+    "missingRows": 0,
+    "extraRows": 0,
+    "amountAccuracy": 0.5822784810126582,
+    "nameAccuracy": 0.9113924050632911,
+    "flagCaptureRate": 0.075,
+    "wrongFlaggable": 40,
+    "wrongFlagged": 3,
+    "hauntedButRight": 0,
+    "fields": {
+      "name": {
+        "correct": 72,
+        "total": 79
+      },
+      "amount": {
+        "correct": 46,
+        "total": 79
+      },
+      "date": {
+        "correct": 55,
+        "total": 79
+      },
+      "item": {
+        "correct": 76,
+        "total": 79
+      },
+      "isPayment": {
+        "correct": 79,
+        "total": 79
+      }
+    },
+    "totalCheck": {
+      "correct": 1,
+      "total": 3
+    }
+  },
+  "results": [
+    {
+      "page": "page01",
+      "ok": false
+    },
+    {
+      "page": "page02",
+      "ok": true,
+      "seconds": 6.81,
+      "attempts": 1,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 8
+          },
+          "amount": {
+            "correct": 7,
+            "total": 8
+          },
+          "date": {
+            "correct": 8,
+            "total": 8
+          },
+          "item": {
+            "correct": 8,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 1,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "amount",
+            "truth": "4342",
+            "read": "1340",
+            "confidence": 0.9,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "3/11",
+            "customerName": "Kak Yah",
+            "item": "tepung",
+            "amountSen": 1340,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "3/11",
+            "customerName": "Kak Ani",
+            "item": "maggi",
+            "amountSen": 1650,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "3/11",
+            "customerName": "Rahim",
+            "item": "ikan bilis",
+            "amountSen": 2500,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "4/11",
+            "customerName": "Cik Nor",
+            "item": "roti",
+            "amountSen": 1890,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "4/11",
+            "customerName": "Devi",
+            "item": "sardin",
+            "amountSen": 2900,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "4/11",
+            "customerName": "Ah Seng",
+            "item": "gula",
+            "amountSen": 600,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "5/11",
+            "customerName": "Ah Seng",
+            "item": "sabun",
+            "amountSen": 1250,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "5/11",
+            "customerName": "Kak Ani",
+            "item": "bayar",
+            "amountSen": 3000,
+            "isPayment": true,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          }
+        ],
+        "pageTotalSen": null
+      }
+    },
+    {
+      "page": "page03",
+      "ok": true,
+      "seconds": 8.618,
+      "attempts": 2,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 10,
+        "readRows": 10,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 9,
+            "total": 10
+          },
+          "amount": {
+            "correct": 1,
+            "total": 10
+          },
+          "date": {
+            "correct": 0,
+            "total": 10
+          },
+          "item": {
+            "correct": 10,
+            "total": 10
+          },
+          "isPayment": {
+            "correct": 10,
+            "total": 10
+          }
+        },
+        "wrongFlaggable": 10,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": {
+          "truthSen": 8390,
+          "readSen": 8350,
+          "correct": false
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "amount",
+            "truth": "4500",
+            "read": "500",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 1,
+            "field": "date",
+            "truth": "5/11",
+            "read": "5/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 2,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "2000",
+            "read": "1450",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 2,
+            "field": "date",
+            "truth": "5/11",
+            "read": "5/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "2100",
+            "read": "300",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "date",
+            "truth": "5/11",
+            "read": "5/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 4,
+            "field": "amount",
+            "truth": "3000",
+            "read": "500",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 4,
+            "field": "date",
+            "truth": "6/11",
+            "read": "6/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 5,
+            "field": "amount",
+            "truth": "1372",
+            "read": "1570",
+            "confidence": 0.85,
+            "flagged": false
+          },
+          {
+            "row": 5,
+            "field": "date",
+            "truth": "6/11",
+            "read": "6/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 6,
+            "field": "amount",
+            "truth": "4422",
+            "read": "4420",
+            "confidence": 0.85,
+            "flagged": false
+          },
+          {
+            "row": 6,
+            "field": "date",
+            "truth": "6/11",
+            "read": "6/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "amount",
+            "truth": "1496",
+            "read": "1250",
+            "confidence": 0.85,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "date",
+            "truth": "7/11",
+            "read": "7/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 8,
+            "field": "amount",
+            "truth": "550",
+            "read": "650",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 8,
+            "field": "date",
+            "truth": "7/11",
+            "read": "7/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 9,
+            "field": "date",
+            "truth": "7/11",
+            "read": "7/3",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 10,
+            "field": "amount",
+            "truth": "1450",
+            "read": "450",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 10,
+            "field": "date",
+            "truth": "8/11",
+            "read": "8/3",
+            "confidence": null,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "5/3",
+            "customerName": "Cik Nor",
+            "item": "bayar",
+            "amountSen": 500,
+            "isPayment": true,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "5/3",
+            "customerName": "Pak Mat",
+            "item": "beras 5kg",
+            "amountSen": 1450,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "5/3",
+            "customerName": "Rahim",
+            "item": "tepung",
+            "amountSen": 300,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "6/3",
+            "customerName": "Zul",
+            "item": "kopi",
+            "amountSen": 500,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "6/3",
+            "customerName": "Rahim",
+            "item": "ikan bilis",
+            "amountSen": 1570,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.85
+          },
+          {
+            "date": "6/3",
+            "customerName": "Kak Ani",
+            "item": "minyak",
+            "amountSen": 4420,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.85
+          },
+          {
+            "date": "7/3",
+            "customerName": "Cik Nor",
+            "item": "teh",
+            "amountSen": 1250,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.85
+          },
+          {
+            "date": "7/3",
+            "customerName": "Devi",
+            "item": "tepung",
+            "amountSen": 650,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "7/3",
+            "customerName": "Kak Ani",
+            "item": "bayar",
+            "amountSen": 3500,
+            "isPayment": true,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "8/3",
+            "customerName": "Kak Ani",
+            "item": "roti",
+            "amountSen": 450,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          }
+        ],
+        "pageTotalSen": 8350
+      }
+    },
+    {
+      "page": "page04",
+      "ok": true,
+      "seconds": 4.321,
+      "attempts": 1,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 8
+          },
+          "amount": {
+            "correct": 5,
+            "total": 8
+          },
+          "date": {
+            "correct": 8,
+            "total": 8
+          },
+          "item": {
+            "correct": 7,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 3,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "wrongCells": [
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "871",
+            "read": "870",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 4,
+            "field": "item",
+            "truth": "beras 5kg",
+            "read": "beras skg",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 6,
+            "field": "amount",
+            "truth": "1939",
+            "read": "3757",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "amount",
+            "truth": "1530",
+            "read": "1550",
+            "confidence": 0.95,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "21/11",
+            "customerName": "Ah Keong",
+            "item": "ikan bilis",
+            "amountSen": 3666,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "21/11",
+            "customerName": "Zul",
+            "item": "gas",
+            "amountSen": 870,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "21/11",
+            "customerName": "Pak Mail",
+            "item": "kopi",
+            "amountSen": 2700,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "22/11",
+            "customerName": "Zul",
+            "item": "beras skg",
+            "amountSen": 600,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "22/11",
+            "customerName": "Uncle Lim",
+            "item": "maggi",
+            "amountSen": 2381,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "22/11",
+            "customerName": "Faizal",
+            "item": "sardin",
+            "amountSen": 3757,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "23/11",
+            "customerName": "Uncle Lim",
+            "item": "roti",
+            "amountSen": 1550,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "23/11",
+            "customerName": "Faizal",
+            "item": "maggi",
+            "amountSen": 1355,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          }
+        ],
+        "pageTotalSen": null
+      }
+    },
+    {
+      "page": "page05",
+      "ok": true,
+      "seconds": 5.891,
+      "attempts": 3,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 9,
+        "readRows": 9,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 9
+          },
+          "amount": {
+            "correct": 4,
+            "total": 9
+          },
+          "date": {
+            "correct": 6,
+            "total": 9
+          },
+          "item": {
+            "correct": 9,
+            "total": 9
+          },
+          "isPayment": {
+            "correct": 9,
+            "total": 9
+          }
+        },
+        "wrongFlaggable": 6,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "amount",
+            "truth": "117",
+            "read": "110",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "1650",
+            "read": "450",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 5,
+            "field": "amount",
+            "truth": "2600",
+            "read": "1400",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 6,
+            "field": "amount",
+            "truth": "1934",
+            "read": "550",
+            "confidence": 0.85,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "name",
+            "truth": "Devi",
+            "read": "Dan",
+            "confidence": 0.85,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "date",
+            "truth": "21/11",
+            "read": "20/11",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 8,
+            "field": "date",
+            "truth": "21/11",
+            "read": "20/11",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 9,
+            "field": "amount",
+            "truth": "1748",
+            "read": "2745",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 9,
+            "field": "date",
+            "truth": "21/11",
+            "read": "20/11",
+            "confidence": null,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "19/11",
+            "customerName": "Kak Yah",
+            "item": "maggi",
+            "amountSen": 110,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "19/11",
+            "customerName": "Rahim",
+            "item": "bayar",
+            "amountSen": 2000,
+            "isPayment": true,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "19/11",
+            "customerName": "Kak Yah",
+            "item": "susu",
+            "amountSen": 450,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "20/11",
+            "customerName": "Kumar",
+            "item": "minyak",
+            "amountSen": 700,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "20/11",
+            "customerName": "Zul",
+            "item": "kopi",
+            "amountSen": 1400,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "20/11",
+            "customerName": "Cik Nor",
+            "item": "gula",
+            "amountSen": 550,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.85
+          },
+          {
+            "date": "20/11",
+            "customerName": "Dan",
+            "item": "gula",
+            "amountSen": 1325,
+            "isPayment": false,
+            "nameConfidence": 0.85,
+            "amountConfidence": 0.85
+          },
+          {
+            "date": "20/11",
+            "customerName": "Mei Ling",
+            "item": "gula",
+            "amountSen": 150,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "20/11",
+            "customerName": "Kak Yah",
+            "item": "gas",
+            "amountSen": 2745,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          }
+        ],
+        "pageTotalSen": null
+      }
+    },
+    {
+      "page": "page06",
+      "ok": true,
+      "seconds": 3.993,
+      "attempts": 2,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 11,
+        "readRows": 11,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 11,
+            "total": 11
+          },
+          "amount": {
+            "correct": 10,
+            "total": 11
+          },
+          "date": {
+            "correct": 11,
+            "total": 11
+          },
+          "item": {
+            "correct": 11,
+            "total": 11
+          },
+          "isPayment": {
+            "correct": 11,
+            "total": 11
+          }
+        },
+        "wrongFlaggable": 1,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": {
+          "truthSen": 2600,
+          "readSen": 2600,
+          "correct": true
+        },
+        "wrongCells": [
+          {
+            "row": 9,
+            "field": "amount",
+            "truth": "750",
+            "read": "150",
+            "confidence": 0.95,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "22/11",
+            "customerName": "Zul",
+            "item": "maggi",
+            "amountSen": 1550,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "22/11",
+            "customerName": "Zul",
+            "item": "bayar",
+            "amountSen": 5000,
+            "isPayment": true,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "22/11",
+            "customerName": "Abang Din",
+            "item": "beras 5kg",
+            "amountSen": 1765,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "23/11",
+            "customerName": "Devi",
+            "item": "beras 5kg",
+            "amountSen": 465,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "23/11",
+            "customerName": "Siti",
+            "item": "sabun",
+            "amountSen": 1700,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "23/11",
+            "customerName": "Siti",
+            "item": "ikan bilis",
+            "amountSen": 650,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "24/11",
+            "customerName": "Rahim",
+            "item": "bayar",
+            "amountSen": 3000,
+            "isPayment": true,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "24/11",
+            "customerName": "Abang Din",
+            "item": "sabun",
+            "amountSen": 300,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "24/11",
+            "customerName": "Mak Jah",
+            "item": "roti",
+            "amountSen": 150,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "25/11",
+            "customerName": "Rahim",
+            "item": "telur",
+            "amountSen": 1470,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "25/11",
+            "customerName": "Kak Yah",
+            "item": "telur",
+            "amountSen": 1950,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          }
+        ],
+        "pageTotalSen": 2600
+      }
+    },
+    {
+      "page": "page07",
+      "ok": true,
+      "seconds": 6.582,
+      "attempts": 1,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 11,
+        "readRows": 11,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 11,
+            "total": 11
+          },
+          "amount": {
+            "correct": 10,
+            "total": 11
+          },
+          "date": {
+            "correct": 11,
+            "total": 11
+          },
+          "item": {
+            "correct": 11,
+            "total": 11
+          },
+          "isPayment": {
+            "correct": 11,
+            "total": 11
+          }
+        },
+        "wrongFlaggable": 1,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "wrongCells": [
+          {
+            "row": 7,
+            "field": "amount",
+            "truth": "2723",
+            "read": "2725",
+            "confidence": 0.9,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "20/11",
+            "customerName": "Abang Din",
+            "item": "minyak",
+            "amountSen": 1311,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "20/11",
+            "customerName": "Kumar",
+            "item": "maggi",
+            "amountSen": 2500,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "20/11",
+            "customerName": "Kumar",
+            "item": "telur",
+            "amountSen": 2600,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "21/11",
+            "customerName": "Faizal",
+            "item": "maggi",
+            "amountSen": 2100,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "21/11",
+            "customerName": "Ah Keong",
+            "item": "sabun",
+            "amountSen": 2550,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "21/11",
+            "customerName": "Devi",
+            "item": "sardin",
+            "amountSen": 400,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "22/11",
+            "customerName": "Ah Seng",
+            "item": "susu",
+            "amountSen": 2725,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "22/11",
+            "customerName": "Devi",
+            "item": "sabun",
+            "amountSen": 1573,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          },
+          {
+            "date": "22/11",
+            "customerName": "Uncle Lim",
+            "item": "kopi",
+            "amountSen": 2445,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "23/11",
+            "customerName": "Pak Mail",
+            "item": "beras 5kg",
+            "amountSen": 2100,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "23/11",
+            "customerName": "Mak Jah",
+            "item": "sardin",
+            "amountSen": 2646,
+            "isPayment": false,
+            "nameConfidence": 0.95,
+            "amountConfidence": 0.95
+          }
+        ],
+        "pageTotalSen": null
+      }
+    },
+    {
+      "page": "page08",
+      "ok": true,
+      "seconds": 8.313,
+      "attempts": 3,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 7,
+        "readRows": 7,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 6,
+            "total": 7
+          },
+          "amount": {
+            "correct": 4,
+            "total": 7
+          },
+          "date": {
+            "correct": 4,
+            "total": 7
+          },
+          "item": {
+            "correct": 7,
+            "total": 7
+          },
+          "isPayment": {
+            "correct": 7,
+            "total": 7
+          }
+        },
+        "wrongFlaggable": 4,
+        "wrongFlagged": 3,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "wrongCells": [
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "2000",
+            "read": "250",
+            "confidence": 0.8,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "name",
+            "truth": "Zul",
+            "read": "Ali",
+            "confidence": 0.7,
+            "flagged": true
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "700",
+            "read": "150",
+            "confidence": 0.7,
+            "flagged": true
+          },
+          {
+            "row": 4,
+            "field": "amount",
+            "truth": "3383",
+            "read": "3585",
+            "confidence": 0.7,
+            "flagged": true
+          },
+          {
+            "row": 4,
+            "field": "date",
+            "truth": "7/11",
+            "read": "3/11",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 5,
+            "field": "date",
+            "truth": "7/11",
+            "read": "3/11",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 6,
+            "field": "date",
+            "truth": "7/11",
+            "read": "2/11",
+            "confidence": null,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "6/11",
+            "customerName": "Kak Yah",
+            "item": "roti",
+            "amountSen": 200,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "6/11",
+            "customerName": "Ah Seng",
+            "item": "susu",
+            "amountSen": 250,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.8
+          },
+          {
+            "date": "6/11",
+            "customerName": "Ali",
+            "item": "roti",
+            "amountSen": 150,
+            "isPayment": false,
+            "nameConfidence": 0.7,
+            "amountConfidence": 0.7
+          },
+          {
+            "date": "3/11",
+            "customerName": "Mak Jah",
+            "item": "minyak",
+            "amountSen": 3585,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.7
+          },
+          {
+            "date": "3/11",
+            "customerName": "Uncle Lim",
+            "item": "susu",
+            "amountSen": 3000,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "2/11",
+            "customerName": "Uncle Lim",
+            "item": "kopi",
+            "amountSen": 3065,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "8/11",
+            "customerName": "Cik Nor",
+            "item": "tepung",
+            "amountSen": 500,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          }
+        ],
+        "pageTotalSen": null
+      }
+    },
+    {
+      "page": "page09",
+      "ok": true,
+      "seconds": 10.221,
+      "attempts": 2,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 5,
+            "total": 8
+          },
+          "amount": {
+            "correct": 2,
+            "total": 8
+          },
+          "date": {
+            "correct": 0,
+            "total": 8
+          },
+          "item": {
+            "correct": 7,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 9,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": {
+          "truthSen": 309,
+          "readSen": 3050,
+          "correct": false
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "amount",
+            "truth": "1500",
+            "read": "1000",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 1,
+            "field": "date",
+            "truth": "7/11",
+            "read": "1/1",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "963",
+            "read": "960",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 2,
+            "field": "date",
+            "truth": "7/11",
+            "read": "2/1",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "316",
+            "read": "360",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "date",
+            "truth": "7/11",
+            "read": "3/1",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 4,
+            "field": "amount",
+            "truth": "1000",
+            "read": "600",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 4,
+            "field": "date",
+            "truth": "8/11",
+            "read": "4/1",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 5,
+            "field": "date",
+            "truth": "8/11",
+            "read": "4/1",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 6,
+            "field": "date",
+            "truth": "8/11",
+            "read": "5/1",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "amount",
+            "truth": "1430",
+            "read": "430",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "date",
+            "truth": "9/11",
+            "read": "6/1",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "item",
+            "truth": "maggi",
+            "read": "maggie",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 8,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 8,
+            "field": "amount",
+            "truth": "850",
+            "read": "540",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 8,
+            "field": "date",
+            "truth": "9/11",
+            "read": "6/1",
+            "confidence": null,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "1/1",
+            "customerName": "Ah Seng",
+            "item": "bayar",
+            "amountSen": 1000,
+            "isPayment": true,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "2/1",
+            "customerName": "Kak Ani",
+            "item": "sardin",
+            "amountSen": 960,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "3/1",
+            "customerName": "Pak Mat",
+            "item": "minyak",
+            "amountSen": 360,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "4/1",
+            "customerName": "Kak Ani",
+            "item": "bayar",
+            "amountSen": 600,
+            "isPayment": true,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "4/1",
+            "customerName": "Zul",
+            "item": "minyak",
+            "amountSen": 2250,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "5/1",
+            "customerName": "Faizal",
+            "item": "bayar",
+            "amountSen": 3000,
+            "isPayment": true,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "6/1",
+            "customerName": "Pak Mat",
+            "item": "maggie",
+            "amountSen": 430,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "6/1",
+            "customerName": "Pak Mat",
+            "item": "susu",
+            "amountSen": 540,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.9
+          }
+        ],
+        "pageTotalSen": 3050
+      }
+    },
+    {
+      "page": "page10",
+      "ok": true,
+      "seconds": 10.619,
+      "attempts": 4,
+      "model": "gemini-3.5-flash-lite",
+      "score": {
+        "truthRows": 7,
+        "readRows": 7,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 6,
+            "total": 7
+          },
+          "amount": {
+            "correct": 3,
+            "total": 7
+          },
+          "date": {
+            "correct": 7,
+            "total": 7
+          },
+          "item": {
+            "correct": 6,
+            "total": 7
+          },
+          "isPayment": {
+            "correct": 7,
+            "total": 7
+          }
+        },
+        "wrongFlaggable": 5,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "item",
+            "truth": "beras 5kg",
+            "read": "beras stg",
+            "confidence": null,
+            "flagged": false
+          },
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "950",
+            "read": "940",
+            "confidence": 0.9,
+            "flagged": false
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "2273",
+            "read": "2275",
+            "confidence": 0.8,
+            "flagged": false
+          },
+          {
+            "row": 6,
+            "field": "amount",
+            "truth": "1050",
+            "read": "1060",
+            "confidence": 0.8,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "name",
+            "truth": "Faizal",
+            "read": "Faisal",
+            "confidence": 0.8,
+            "flagged": false
+          },
+          {
+            "row": 7,
+            "field": "amount",
+            "truth": "1781",
+            "read": "1784",
+            "confidence": 0.8,
+            "flagged": false
+          }
+        ]
+      },
+      "reading": {
+        "rows": [
+          {
+            "date": "18/11",
+            "customerName": "Siti",
+            "item": "beras stg",
+            "amountSen": 1688,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.8
+          },
+          {
+            "date": "18/11",
+            "customerName": "Kak Ani",
+            "item": "gula",
+            "amountSen": 940,
+            "isPayment": false,
+            "nameConfidence": 0.8,
+            "amountConfidence": 0.9
+          },
+          {
+            "date": "18/11",
+            "customerName": "Pak Mail",
+            "item": "roti",
+            "amountSen": 2275,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.8
+          },
+          {
+            "date": "19/11",
+            "customerName": "Abang Din",
+            "item": "telur",
+            "amountSen": 3276,
+            "isPayment": false,
+            "nameConfidence": 0.8,
+            "amountConfidence": 0.8
+          },
+          {
+            "date": "19/11",
+            "customerName": "Kumar",
+            "item": "telur",
+            "amountSen": 3440,
+            "isPayment": false,
+            "nameConfidence": 0.9,
+            "amountConfidence": 0.8
+          },
+          {
+            "date": "19/11",
+            "customerName": "Rahim",
+            "item": "kopi",
+            "amountSen": 1060,
+            "isPayment": false,
+            "nameConfidence": 0.8,
+            "amountConfidence": 0.8
+          },
+          {
+            "date": "20/11",
+            "customerName": "Faisal",
+            "item": "tepung",
+            "amountSen": 1784,
+            "isPayment": false,
+            "nameConfidence": 0.8,
+            "amountConfidence": 0.8
+          }
+        ],
+        "pageTotalSen": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+date,customerName,item,amountSen,isPayment
+5/11,Cik Nor,bayar,4500,true
+5/11,Pak Mail,beras 5kg,2000,false
+5/11,Rahim,tepung,2100,false
+6/11,Zul,kopi,3000,false
+6/11,Rahim,ikan bilis,1372,false
+6/11,Kak Ani,minyak,4422,false
+7/11,Cik Nor,teh,1496,false
+7/11,Devi,tepung,550,false
+7/11,Kak Ani,bayar,3500,true
+8/11,Kak Ani,roti,1450,false
+TOTAL,,,8390,

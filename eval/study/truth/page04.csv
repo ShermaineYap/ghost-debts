@@ -1,0 +1,9 @@
+date,customerName,item,amountSen,isPayment
+21/11,Ah Keong,ikan bilis,3666,false
+21/11,Zul,gas,871,false
+21/11,Pak Mail,kopi,2700,false
+22/11,Zul,beras 5kg,600,false
+22/11,Uncle Lim,maggi,2381,false
+22/11,Faizal,sardin,1939,false
+23/11,Uncle Lim,roti,1530,false
+23/11,Faizal,maggi,1355,false
