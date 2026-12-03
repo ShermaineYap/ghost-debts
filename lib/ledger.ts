@@ -46,3 +46,81 @@ export function saveConfirmedPage(
     ? { ok: true, saved: page.rows.length }
     : { ok: false, reason: "storage" };
 }
+
+// ---- customers and balances ----------------------------------------------
+// Pure integer maths on sen. No floating point, no rounding.
+
+/**
+ * Identity of a customer: NFKC, all whitespace removed, then case-folded. So
+ * "Kak Lina", "kak  lina" and "KAKLINA" are one customer.
+ *
+ * Whitespace goes before case-mapping because Greek final sigma depends on
+ * its neighbours. Case folds through upper case first because some letters
+ * expand when upper-cased (a precomposed Greek letter becomes two letters),
+ * and lower-casing alone would give "\u1f80" and "\u1f88" different keys.
+ */
+export function nameKey(name: string): string {
+  const fold = (s: string) =>
+    s.normalize("NFKC").replace(/\s+/gu, "").toUpperCase().toLowerCase().normalize("NFKC");
+  // Folding can create characters that fold again (or whitespace), so repeat until stable.
+  let key = fold(name);
+  for (let next = fold(key); next !== key; next = fold(key)) key = next;
+  return key;
+}
+
+export interface Customer {
+  key: string;
+  /** Trimmed name from the customer's earliest row. */
+  name: string;
+  /** Debts minus payments. Zero or less means settled. */
+  balanceSen: number;
+  debtSen: number;
+  paidSen: number;
+  rows: StoredRow[];
+}
+
+/** Customers in first-seen order. */
+export function customers(pages: readonly StoredPage[]): Customer[] {
+  const byKey = new Map<string, Customer>();
+  for (const page of pages) {
+    for (const row of page.rows) {
+      const key = nameKey(row.customerName);
+      let c = byKey.get(key);
+      if (!c) {
+        c = { key, name: row.customerName.trim(), balanceSen: 0, debtSen: 0, paidSen: 0, rows: [] };
+        byKey.set(key, c);
+      }
+      if (row.isPayment) c.paidSen += row.amountSen;
+      else c.debtSen += row.amountSen;
+      c.balanceSen = c.debtSen - c.paidSen;
+      c.rows.push(row);
+    }
+  }
+  return [...byKey.values()];
+}
+
+/** Debts minus payments for one customer. Deliberately computed apart from `customers`. */
+export function balanceOf(pages: readonly StoredPage[], key: string): number {
+  const rows = pages.flatMap((p) => p.rows).filter((r) => nameKey(r.customerName) === key);
+  const debts = rows.filter((r) => !r.isPayment).reduce((sum, r) => sum + r.amountSen, 0);
+  const payments = rows.filter((r) => r.isPayment).reduce((sum, r) => sum + r.amountSen, 0);
+  return debts - payments;
+}
+
+/** Settled customers are "laid to rest". */
+export const isSettled = (c: { balanceSen: number }): boolean => c.balanceSen <= 0;
+
+const byName = (a: Customer, b: Customer) =>
+  a.name.localeCompare(b.name) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+
+/** Owing customers first, largest balance first; then settled customers by name. */
+export function sortCustomers(list: readonly Customer[]): Customer[] {
+  const owing = list.filter((c) => !isSettled(c)).sort((a, b) => b.balanceSen - a.balanceSen || byName(a, b));
+  const settled = list.filter(isSettled).sort(byName);
+  return [...owing, ...settled];
+}
+
+/** The ledger after saving one more page. Inputs are not modified. */
+export function applyPage(pages: readonly StoredPage[], page: StoredPage): StoredPage[] {
+  return [...pages, page];
+}

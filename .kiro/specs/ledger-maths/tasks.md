@@ -2,16 +2,16 @@
 
 Commit after each numbered group. Run `npm test` before each commit.
 
-- [ ] 1. Amounts the way owners write them
-  - [ ] 1.1 Extend `parseRm` in `lib/money.ts` for `35-`, `35/-`, `12-50`, `12-5`, en/em dash. Add `formatSignedRm`.
+- [x] 1. Amounts the way owners write them
+  - [x] 1.1 Extend `parseRm` in `lib/money.ts` for `35-`, `35/-`, `12-50`, `12-5`, en/em dash. Add `formatSignedRm`.
     - _Requirements: 4.1 to 4.4_
-  - [ ] 1.2 Property tests: `parseRm(formatRm(n)) === n`; every handwritten style gives the same sen; arbitrary strings give null or a safe non-negative integer. Example tests for the five styles in the brief and the existing rejections.
+  - [x] 1.2 Property tests: `parseRm(formatRm(n)) === n`; every handwritten style gives the same sen; arbitrary strings give null or a safe non-negative integer. Example tests for the five styles in the brief and the existing rejections.
     - _Requirements: 4.5, 4.6, 4.7, 10.1_
 
-- [ ] 2. Customers, balances and applying a page
-  - [ ] 2.1 `lib/ledger.ts`: `nameKey`, `customers`, `balanceOf`, `isSettled`, `sortCustomers`, `applyPage`.
+- [x] 2. Customers, balances and applying a page
+  - [x] 2.1 `lib/ledger.ts`: `nameKey`, `customers`, `balanceOf`, `isSettled`, `sortCustomers`, `applyPage`.
     - _Requirements: 1.1 to 1.4, 2.1, 2.3, 2.5, 3.1, 3.4, 8.8_
-  - [ ] 2.2 Property tests: nameKey idempotent and case/space-invariant; balance equals debts minus payments and matches `customers`; balances sum to the net of all rows; `applyPage` leaves other customers alone and changes present ones by their page net; `sortCustomers` order.
+  - [x] 2.2 Property tests: nameKey idempotent and case/space-invariant; balance equals debts minus payments and matches `customers`; balances sum to the net of all rows; `applyPage` leaves other customers alone and changes present ones by their page net; `sortCustomers` order.
     - _Requirements: 1.2, 1.3, 2.2, 2.3, 3.2, 3.3_
 
 - [ ] 3. Refuse the same page twice, clear samples
