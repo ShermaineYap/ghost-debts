@@ -1,7 +1,17 @@
-import { GoogleGenAI, Type, type Schema } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
 
-/** Current Gemini Flash model in @google/genai 3.7. Change here only. */
-export const READER_MODEL = "gemini-3.8-flash";
+/**
+ * Models tried in order. A later model is used only when the earlier one is
+ * rejected for access, quota or availability reasons (see shouldFallBack).
+ */
+export const READER_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-3.7-flash",
+  "gemini-2.5-flash",
+] as const;
+
+/** The preferred model. Change the chain above only. */
+export const READER_MODEL = READER_MODELS[0];
 
 export const PROMPT = `You are reading one photographed page of a handwritten credit notebook from a small Malaysian shop (buku 555). Names and items may be in Malay, English or Chinese.
 
@@ -19,43 +29,40 @@ pageTotalSen: the total written on the page, in sen, only if a total is actually
 
 Do not invent rows. If the image is not a notebook page, return an empty rows array and null.`;
 
-export const modelResponseSchema: Schema = {
-  type: Type.OBJECT,
+/** Standard JSON Schema, sent as `responseJsonSchema` (no OpenAPI-only keywords). */
+export type ResponseJsonSchema = Record<string, unknown>;
+
+const FIELD_ORDER = [
+  "date",
+  "customerName",
+  "item",
+  "amountSen",
+  "isPayment",
+  "nameConfidence",
+  "amountConfidence",
+];
+
+export const modelResponseSchema: ResponseJsonSchema = {
+  type: "object",
   properties: {
     rows: {
-      type: Type.ARRAY,
+      type: "array",
       items: {
-        type: Type.OBJECT,
+        type: "object",
         properties: {
-          date: { type: Type.STRING, nullable: true },
-          customerName: { type: Type.STRING },
-          item: { type: Type.STRING, nullable: true },
-          amountSen: { type: Type.INTEGER },
-          isPayment: { type: Type.BOOLEAN },
-          nameConfidence: { type: Type.NUMBER },
-          amountConfidence: { type: Type.NUMBER },
+          date: { type: ["string", "null"] },
+          customerName: { type: "string" },
+          item: { type: ["string", "null"] },
+          amountSen: { type: "integer" },
+          isPayment: { type: "boolean" },
+          nameConfidence: { type: "number" },
+          amountConfidence: { type: "number" },
         },
-        required: [
-          "date",
-          "customerName",
-          "item",
-          "amountSen",
-          "isPayment",
-          "nameConfidence",
-          "amountConfidence",
-        ],
-        propertyOrdering: [
-          "date",
-          "customerName",
-          "item",
-          "amountSen",
-          "isPayment",
-          "nameConfidence",
-          "amountConfidence",
-        ],
+        required: FIELD_ORDER,
+        propertyOrdering: FIELD_ORDER,
       },
     },
-    pageTotalSen: { type: Type.INTEGER, nullable: true },
+    pageTotalSen: { type: ["integer", "null"] },
   },
   required: ["rows", "pageTotalSen"],
   propertyOrdering: ["rows", "pageTotalSen"],
@@ -66,7 +73,7 @@ export interface ReadRequest {
   prompt: string;
   imageBase64: string;
   mimeType: string;
-  schema: Schema;
+  schema: ResponseJsonSchema;
   signal: AbortSignal;
 }
 
@@ -92,7 +99,7 @@ export function createGeminiClient(apiKey: string): ReaderClient {
         ],
         config: {
           responseMimeType: "application/json",
-          responseSchema: req.schema,
+          responseJsonSchema: req.schema,
           temperature: 0,
           abortSignal: req.signal,
         },
@@ -102,19 +109,91 @@ export function createGeminiClient(apiKey: string): ReaderClient {
   };
 }
 
-/** Asks the model to read the page and returns its raw JSON text. */
-export function readPage(
+/** HTTP statuses that mean "this model is not usable for this key", so try the next. */
+const FALLBACK_STATUSES = new Set([400, 403, 404, 429]);
+
+/** Error carrying only a short, safe description: never message text, bytes or the key. */
+export class ReaderError extends Error {
+  constructor(
+    readonly reason: string,
+    readonly model: string | undefined,
+  ) {
+    super(reason);
+    this.name = "ReaderError";
+  }
+}
+
+function statusOf(err: unknown): number | undefined {
+  if (typeof err !== "object" || err === null) return undefined;
+  const e = err as { status?: unknown; code?: unknown };
+  for (const v of [e.status, e.code]) {
+    if (typeof v === "number" && Number.isInteger(v) && v >= 100 && v <= 599) return v;
+  }
+  return undefined;
+}
+
+/** The message is only inspected here for model-not-found style wording, never copied out. */
+function looksLikeModelUnavailable(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : "";
+  return /model[^.]{0,80}(not found|not supported|unavailable|does not exist)|not_found/i.test(msg);
+}
+
+export function shouldFallBack(err: unknown): boolean {
+  const status = statusOf(err);
+  if (status !== undefined) return FALLBACK_STATUSES.has(status);
+  return looksLikeModelUnavailable(err);
+}
+
+/** Short reason built only from an HTTP status, never from message text. */
+export function safeReason(err: unknown): string {
+  const status = statusOf(err);
+  if (status !== undefined) return `upstream_${status}`;
+  return looksLikeModelUnavailable(err) ? "model_unavailable" : "upstream_error";
+}
+
+export interface ReadResult {
+  text: string | undefined;
+  model: string;
+}
+
+/**
+ * Asks the model to read the page, walking the model chain. Throws a
+ * ReaderError (safe reason and model id only) when every usable model failed.
+ */
+export async function readPageWithModel(
+  bytes: Uint8Array,
+  client: ReaderClient,
+  signal: AbortSignal,
+  mimeType = "image/jpeg",
+  models: readonly string[] = READER_MODELS,
+): Promise<ReadResult> {
+  const imageBase64 = Buffer.from(bytes).toString("base64");
+  let last: ReaderError | undefined;
+  for (const model of models) {
+    try {
+      const text = await client.generateText({
+        model,
+        prompt: PROMPT,
+        imageBase64,
+        mimeType,
+        schema: modelResponseSchema,
+        signal,
+      });
+      return { text, model };
+    } catch (err) {
+      last = new ReaderError(signal.aborted ? "timeout" : safeReason(err), model);
+      if (signal.aborted || !shouldFallBack(err)) throw last;
+    }
+  }
+  throw last ?? new ReaderError("no_model", undefined);
+}
+
+/** Raw JSON text only. */
+export async function readPage(
   bytes: Uint8Array,
   client: ReaderClient,
   signal: AbortSignal,
   mimeType = "image/jpeg",
 ): Promise<string | undefined> {
-  return client.generateText({
-    model: READER_MODEL,
-    prompt: PROMPT,
-    imageBase64: Buffer.from(bytes).toString("base64"),
-    mimeType,
-    schema: modelResponseSchema,
-    signal,
-  });
+  return (await readPageWithModel(bytes, client, signal, mimeType)).text;
 }

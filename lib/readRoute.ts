@@ -1,5 +1,10 @@
 import { MAX_BYTES } from "./image";
-import { createGeminiClient, readPage, type ReaderClient } from "./reader";
+import {
+  createGeminiClient,
+  ReaderError,
+  readPageWithModel,
+  type ReaderClient,
+} from "./reader";
 import { readingSchema } from "./schema";
 
 export const READ_TIMEOUT_MS = 30_000;
@@ -16,8 +21,11 @@ export const defaultDeps = (): ReadRouteDeps => ({
   timeoutMs: READ_TIMEOUT_MS,
 });
 
-function json(body: unknown, status: number): Response {
-  return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+function json(body: unknown, status: number, extra: Record<string, string> = {}): Response {
+  return Response.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store", ...extra },
+  });
 }
 
 const fail = (error: string, status: number) => json({ error }, status);
@@ -50,16 +58,27 @@ export async function handleReadPage(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), deps.timeoutMs);
   let text: string | undefined;
+  let model: string;
   try {
     const aborted = new Promise<never>((_, reject) => {
       controller.signal.addEventListener("abort", () => reject(new Error("timeout")));
     });
-    text = await Promise.race([
-      readPage(bytes, deps.createClient(deps.apiKey), controller.signal),
+    ({ text, model } = await Promise.race([
+      readPageWithModel(bytes, deps.createClient(deps.apiKey), controller.signal),
       aborted,
-    ]);
-  } catch {
-    return fail("reader_failed", 502);
+    ]));
+  } catch (err) {
+    // Diagnostic is built only from a status code and a model id from our own chain.
+    if (err instanceof ReaderError) {
+      return json(
+        { error: "reader_failed", reason: err.reason, ...(err.model && { model: err.model }) },
+        502,
+      );
+    }
+    return json(
+      { error: "reader_failed", reason: controller.signal.aborted ? "timeout" : "upstream_error" },
+      502,
+    );
   } finally {
     clearTimeout(timer);
   }
@@ -72,5 +91,5 @@ export async function handleReadPage(
   }
   const parsed = readingSchema.safeParse(data);
   if (!parsed.success) return fail("bad_reading", 502);
-  return json(parsed.data, 200);
+  return json(parsed.data, 200, { "x-reader-model": model });
 }
