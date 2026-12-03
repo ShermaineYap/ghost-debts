@@ -1,133 +1,142 @@
 "use client";
 
 import { useId, useState } from "react";
+import { GhostIcon } from "./Ghost";
 
 const btn =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-3 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1";
 
 export interface HauntedCellProps {
   label: string;
   /** What the cell shows. */
   display: string;
-  /** What the edit box starts with. */
-  editValue: string;
   haunted: boolean;
   resolved: boolean;
   corrected: boolean;
-  inputMode?: "text" | "decimal";
+  align?: "left" | "right";
   onConfirm: () => void;
-  /** Returns an error message when the edit is rejected, else null. */
-  onEdit: (text: string) => string | null;
+  onStartEdit: () => void;
 }
 
+/**
+ * One compact cell. Confirm and Edit appear only while the cell is haunted;
+ * other edits live in the row menu.
+ */
 export default function HauntedCell({
   label,
   display,
-  editValue,
   haunted,
   resolved,
   corrected,
-  inputMode = "text",
+  align = "left",
   onConfirm,
-  onEdit,
+  onStartEdit,
 }: HauntedCellProps) {
-  const [editing, setEditing] = useState(false);
-  const [text, setText] = useState(editValue);
-  const [error, setError] = useState<string | null>(null);
-  const inputId = useId();
-
   const unresolved = haunted && !resolved;
-  const frame = unresolved
-    ? "border-2 border-amber-300 bg-amber-950/40"
-    : "border border-zinc-700";
+  const lower = label.toLowerCase();
 
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const message = onEdit(text);
-    setError(message);
-    if (message === null) setEditing(false);
-  }
-
-  return (
-    <div className={`rounded-lg p-3 ${frame}`} data-haunted={unresolved || undefined}>
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <p className="text-xs uppercase tracking-wide text-zinc-300">{label}</p>
-          <p className="text-lg font-medium break-words">{display}</p>
-        </div>
-        {unresolved && (
-          <span className="shrink-0 rounded bg-amber-300 px-2 py-1 text-xs font-bold text-black">
-            <span aria-hidden="true">👻 </span>Haunted
+  if (unresolved) {
+    return (
+      <div className="haunted flex min-w-0 flex-col gap-1 p-1.5" data-haunted="true">
+        <p className="flex items-center gap-1.5 text-lg font-semibold leading-7">
+          <span className="shrink-0 text-[#7dffb4]">
+            <GhostIcon size={18} color="#7dffb4" />
           </span>
-        )}
-        {haunted && resolved && (
-          <span className="shrink-0 rounded border border-emerald-300 px-2 py-1 text-xs font-bold text-emerald-200">
-            <span aria-hidden="true">✓ </span>
-            {corrected ? "Corrected" : "Confirmed"}
-          </span>
-        )}
-      </div>
-
-      {editing ? (
-        <form onSubmit={submit} className="mt-3 flex flex-col gap-2">
-          <label htmlFor={inputId} className="text-sm">
-            New {label.toLowerCase()}
-          </label>
-          <input
-            id={inputId}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            inputMode={inputMode}
-            autoFocus
-            className="min-h-11 rounded-lg border border-zinc-500 bg-black px-3 text-base text-white"
-          />
-          {error && (
-            <p role="alert" className="text-sm text-red-300">
-              {error}
-            </p>
-          )}
-          <div className="flex gap-2">
-            <button type="submit" className={`${btn} border-violet-300 bg-violet-500 text-white`}>
-              Save change
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setEditing(false);
-                setError(null);
-              }}
-              className={`${btn} border-zinc-500`}
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      ) : (
-        <div className="mt-3 flex gap-2">
-          {unresolved && (
-            <button
-              type="button"
-              onClick={onConfirm}
-              className={`${btn} border-emerald-300 text-emerald-100`}
-              aria-label={`Confirm ${label.toLowerCase()}: ${display}`}
-            >
-              Confirm
-            </button>
-          )}
+          <span className="sr-only">Haunted {lower}: </span>
+          <span className="min-w-0 break-words">{display}</span>
+        </p>
+        <div className="flex gap-1.5">
           <button
             type="button"
-            onClick={() => {
-              setText(editValue);
-              setError(null);
-              setEditing(true);
-            }}
-            className={`${btn} border-zinc-500`}
-            aria-label={`Edit ${label.toLowerCase()}: ${display}`}
+            onClick={onConfirm}
+            className={`${btn} border-[#7dffb4] bg-[#7dffb4] text-[#06180f] focus-visible:ring-[#7dffb4]`}
+            aria-label={`Confirm ${lower}: ${display}`}
+          >
+            Confirm
+          </button>
+          <button
+            type="button"
+            onClick={onStartEdit}
+            className={`${btn} border-[#7dffb4] text-[#e2ffee] focus-visible:ring-[#7dffb4]`}
+            aria-label={`Edit ${lower}: ${display}`}
           >
             Edit
           </button>
         </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`flex min-w-0 flex-col justify-center p-1.5 ${resolved ? "settle rounded-lg" : ""}`}>
+      <p className={`text-lg font-semibold leading-7 break-words ${align === "right" ? "tabular-nums" : ""}`}>
+        <span className="sr-only">{label}: </span>
+        {display}
+      </p>
+      {haunted && resolved && (
+        <p className="text-xs font-semibold text-[#14532d]">
+          <span aria-hidden="true">✓ </span>
+          {corrected ? "Corrected" : "Confirmed"}
+        </p>
       )}
     </div>
+  );
+}
+
+/** Inline editor shown under the row while one cell is being edited. */
+export function CellEditor({
+  label,
+  initial,
+  inputMode = "text",
+  onSubmit,
+  onCancel,
+}: {
+  label: string;
+  initial: string;
+  inputMode?: "text" | "decimal";
+  /** Returns an error message when the edit is rejected, else null. */
+  onSubmit: (text: string) => string | null;
+  onCancel: () => void;
+}) {
+  const [text, setText] = useState(initial);
+  const [error, setError] = useState<string | null>(null);
+  const inputId = useId();
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(onSubmit(text));
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-2 flex flex-col gap-2 border-t border-[#5a4a35]/40 pt-2">
+      <label htmlFor={inputId} className="text-sm font-semibold">
+        New {label.toLowerCase()}
+      </label>
+      <input
+        id={inputId}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        inputMode={inputMode}
+        autoFocus
+        className="min-h-11 rounded-lg border-2 border-[#5a4a35] bg-[#fffaf0] px-3 text-base text-[#231a10]"
+      />
+      {error && (
+        <p role="alert" className="text-sm font-semibold text-[#8a1c1c]">
+          {error}
+        </p>
+      )}
+      <div className="flex gap-2">
+        <button type="submit" className={`${btn} border-[#4c1d95] bg-[#4c1d95] text-white focus-visible:ring-[#4c1d95]`}>
+          Save change
+        </button>
+        <button
+          type="button"
+          onClick={onCancel}
+          className={`${btn} border-[#5a4a35] text-[#231a10] focus-visible:ring-[#4c1d95]`}
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
   );
 }

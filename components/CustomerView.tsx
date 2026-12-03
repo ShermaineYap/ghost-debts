@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { customers, decodeCustomerId, isSettled, nameKey } from "@/lib/ledger";
 import { formatRm, formatSignedRm } from "@/lib/money";
+import { Tombstone } from "./Ghost";
 import RemindPanel from "./RemindPanel";
 import { useLedger } from "./useLedger";
 
@@ -61,11 +62,12 @@ export default function CustomerView() {
       </Link>
 
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{customer.name}</h1>
-        <p className="text-3xl font-semibold" aria-label="Balance">
+        <h1 className="display text-3xl">{customer.name}</h1>
+        <p className="display text-4xl" aria-label="Balance">
           {formatSignedRm(customer.balanceSen)}
         </p>
-        <p className="text-sm text-zinc-300">
+        <p className="flex flex-wrap items-center gap-1.5 text-sm text-zinc-300">
+          {settled && <Tombstone size={16} />}
           {settled
             ? customer.balanceSen < 0
               ? "Laid to rest. Paid ahead."
@@ -76,7 +78,7 @@ export default function CustomerView() {
       </header>
 
       {!settled && !reminding && (
-        <button type="button" onClick={() => setReminding(true)} className={`${buttonClass} bg-violet-500 text-white`}>
+        <button type="button" onClick={() => setReminding(true)} className={`${buttonClass} bg-violet-700 text-white`}>
           Remind
         </button>
       )}
@@ -85,18 +87,18 @@ export default function CustomerView() {
       )}
 
       <section aria-labelledby="history-heading" className="flex flex-col gap-3">
-        <h2 id="history-heading" className="text-lg font-semibold">
+        <h2 id="history-heading" className="display text-2xl">
           History
         </h2>
         <ul className="flex flex-col gap-2">
           {history.map(({ row, isSample, pageId }) => (
             <li
               key={`${pageId}:${row.id}`}
-              className="flex items-center justify-between gap-3 rounded-lg border border-zinc-700 px-3 py-2"
+              className="paper flex min-h-14 items-center justify-between gap-3 py-2 pr-3 pl-8"
             >
               <span className="flex flex-col text-sm">
                 <span>{row.date ?? "No date"}</span>
-                <span className="text-zinc-300">
+                <span className="muted">
                   {row.item ?? "No item"}
                   {isSample ? " · Sample" : ""}
                 </span>
@@ -105,7 +107,7 @@ export default function CustomerView() {
                 <span className="font-medium">{formatRm(row.amountSen)}</span>
                 <span
                   className={`rounded px-2 py-1 text-xs font-bold ${
-                    row.isPayment ? "bg-emerald-300 text-black" : "bg-zinc-200 text-black"
+                    row.isPayment ? "bg-[#14532d] text-white" : "bg-[#231a10] text-[#efe4c8]"
                   }`}
                 >
                   {row.isPayment ? "Paid" : "Owed"}

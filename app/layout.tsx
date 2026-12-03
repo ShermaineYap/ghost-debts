@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource/im-fell-english/latin-400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

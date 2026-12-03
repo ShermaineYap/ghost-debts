@@ -145,7 +145,7 @@ export default function CaptureStep({
           <button
             type="button"
             onClick={acknowledge}
-            className={`${button} mt-3 bg-violet-500 text-white`}
+            className={`${button} mt-3 bg-violet-700 text-white`}
           >
             I understand
           </button>
@@ -210,7 +210,7 @@ export default function CaptureStep({
           type="button"
           onClick={runRead}
           disabled={!canRead}
-          className={`${button} bg-violet-500 text-white`}
+          className={`${button} bg-violet-700 text-white`}
         >
           {busy ? "Reading the page…" : "Read this page"}
         </button>

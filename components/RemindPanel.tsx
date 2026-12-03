@@ -64,7 +64,7 @@ export default function RemindPanel({
               aria-pressed={language === l.id}
               onClick={() => chooseLanguage(l.id)}
               className={`${buttonClass} flex-1 ${
-                language === l.id ? "border-violet-300 bg-violet-500 text-white" : "border-zinc-500"
+                language === l.id ? "border-violet-300 bg-violet-700 text-white" : "border-zinc-500"
               }`}
             >
               {l.label}
@@ -120,7 +120,7 @@ export default function RemindPanel({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${buttonClass} border-violet-300 bg-violet-500 text-white`}
+            className={`${buttonClass} border-violet-300 bg-violet-700 text-white`}
           >
             Open WhatsApp
           </a>

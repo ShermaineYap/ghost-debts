@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { saveConfirmedPage } from "@/lib/ledger";
 import { loadSample } from "@/lib/sample";
 import { toVerifyRows } from "@/lib/schema";
@@ -14,6 +15,7 @@ import {
   initVerifyState,
   type VerifyState,
 } from "@/lib/verifyState";
+import { Ghost } from "./Ghost";
 import CaptureStep, { type ReadyPage } from "./CaptureStep";
 import RowVerifier from "./RowVerifier";
 
@@ -23,6 +25,7 @@ type Stage =
   | { name: "saved"; count: number };
 
 export default function ScanFlow() {
+  const autoSample = useSearchParams().get("sample") === "1";
   const [stage, setStage] = useState<Stage>({ name: "capture" });
   const [sampleError, setSampleError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -44,39 +47,45 @@ export default function ScanFlow() {
     });
   }
 
+  async function trySample() {
+    setSampleError(null);
+    const out = await loadSample();
+    if (!out.ok) {
+      setSampleError(out.message);
+      return;
+    }
+    openVerify({
+      reading: out.reading,
+      imageUrl: out.imageUrl,
+      imageAlt: out.imageAlt,
+      isSample: true,
+    });
+  }
+
+  // Opened from the home screen's "Try a sample page" button.
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (!autoSample || autoRan.current) return;
+    autoRan.current = true;
+    void trySample();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoSample]);
+
   if (stage.name === "capture") {
-    return (
-      <CaptureStep
-        onReady={openVerify}
-        onTrySample={async () => {
-          setSampleError(null);
-          const out = await loadSample();
-          if (!out.ok) {
-            setSampleError(out.message);
-            return;
-          }
-          openVerify({
-            reading: out.reading,
-            imageUrl: out.imageUrl,
-            imageAlt: out.imageAlt,
-            isSample: true,
-          });
-        }}
-        sampleError={sampleError}
-      />
-    );
+    return <CaptureStep onReady={openVerify} onTrySample={trySample} sampleError={sampleError} />;
   }
 
   if (stage.name === "saved") {
     return (
-      <section className="flex flex-col gap-4" role="status">
-        <p className="text-lg">
+      <section className="flex flex-col items-center gap-4 text-center" role="status">
+        <Ghost size={88} bob />
+        <p className="display text-2xl">
           Saved {stage.count} {stage.count === 1 ? "row" : "rows"} to your ledger on this phone.
         </p>
         <button
           type="button"
           onClick={() => setStage({ name: "capture" })}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-violet-500 px-5 py-3 font-medium text-white"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-violet-700 px-5 py-3 font-medium text-white"
         >
           Scan another page
         </button>
