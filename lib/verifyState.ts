@@ -1,10 +1,13 @@
 import { cellKey, hauntedCells, type CellKey } from "./haunt";
+import type { PageQuality } from "./quality";
 import { parseRm } from "./money";
 import type { VerifyRow } from "./schema";
 
 /** Everything the verify screen edits. Pure: every function returns a new state. */
 export interface VerifyState {
   rows: readonly VerifyRow[];
+  /** Photo quality of the page; null when unknown or for demo pages. */
+  quality: PageQuality | null;
   /** Cells the owner confirmed or corrected. */
   resolved: ReadonlySet<CellKey>;
   /** Cells whose value the owner changed. */
@@ -17,8 +20,12 @@ export interface EditResult {
   error: string | null;
 }
 
-export const initVerifyState = (rows: readonly VerifyRow[]): VerifyState => ({
+export const initVerifyState = (
+  rows: readonly VerifyRow[],
+  quality: PageQuality | null = null,
+): VerifyState => ({
   rows,
+  quality,
   resolved: new Set(),
   corrected: new Set(),
 });
@@ -28,7 +35,7 @@ const withKey = (set: ReadonlySet<CellKey>, key: CellKey): Set<CellKey> =>
 
 /** Confirm one haunted cell. Does nothing for any other key. */
 export function confirmCell(state: VerifyState, key: CellKey): VerifyState {
-  if (!hauntedCells(state.rows).includes(key)) return state;
+  if (!hauntedCells(state.rows, state.quality).includes(key)) return state;
   return { ...state, resolved: withKey(state.resolved, key) };
 }
 
@@ -40,6 +47,7 @@ function applyEdit(
 ): VerifyState {
   const key = cellKey(id, field);
   return {
+    ...state,
     rows: state.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)),
     resolved: withKey(state.resolved, key),
     corrected: withKey(state.corrected, key),

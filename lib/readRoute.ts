@@ -5,7 +5,7 @@ import {
   readPageWithModel,
   type ReaderClient,
 } from "./reader";
-import { readingSchema } from "./schema";
+import { liveReadingSchema } from "./schema";
 
 export const READ_TIMEOUT_MS = 45_000;
 
@@ -92,7 +92,7 @@ export async function handleReadPage(
   } catch {
     return fail("bad_reading", 502);
   }
-  const parsed = readingSchema.safeParse(data);
+  const parsed = liveReadingSchema.safeParse(data);
   if (!parsed.success) return fail("bad_reading", 502);
   return json(parsed.data, 200, { "x-reader-model": model });
 }

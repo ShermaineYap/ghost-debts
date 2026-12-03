@@ -1,4 +1,5 @@
 import { canSave, type CellKey } from "./haunt";
+import type { PageQuality } from "./quality";
 import type { VerifyRow, StoredPage, StoredRow } from "./schema";
 import { appendPage, readPages, replacePages, type KeyValueStore } from "./storage";
 
@@ -8,6 +9,8 @@ export type SaveResult =
 
 export interface SaveOptions {
   isSample?: boolean;
+  /** Photo quality of the page; a poor photo keeps every cell haunted until resolved. */
+  quality?: PageQuality | null;
   now?: Date;
   makeId?: () => string;
 }
@@ -36,7 +39,7 @@ export function saveConfirmedPage(
   store: KeyValueStore | null,
   options: SaveOptions = {},
 ): SaveResult {
-  if (!canSave(rows, resolved)) return { ok: false, reason: "unresolved" };
+  if (!canSave(rows, resolved, options.quality ?? null)) return { ok: false, reason: "unresolved" };
   const current = readPages(store);
   if (!current.ok) return { ok: false, reason: "storage" };
   if (isDuplicatePage(current.pages, rows)) return { ok: false, reason: "duplicate" };

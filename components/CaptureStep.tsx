@@ -6,8 +6,10 @@ import {
   checkFile,
   readLive,
   resizeImage,
+  type ResizedPhoto,
 } from "@/lib/clientRead";
 import { ACCEPTED_TYPES } from "@/lib/image";
+import type { PageQuality } from "@/lib/quality";
 import type { Reading } from "@/lib/schema";
 import {
   acknowledgeNotice,
@@ -22,6 +24,8 @@ export interface ReadyPage {
   imageUrl: string;
   imageAlt: string;
   isSample: boolean;
+  /** Photo quality, or null for demo pages and when the check could not run. */
+  quality: PageQuality | null;
 }
 
 const CHANGE_EVENT = "gd-change";
@@ -63,7 +67,7 @@ export default function CaptureStep({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const resized = useRef<Blob | null>(null);
+  const resized = useRef<ResizedPhoto | null>(null);
 
   useEffect(() => {
     return () => {
@@ -104,7 +108,7 @@ export default function CaptureStep({
           return;
         }
       }
-      const outcome = await readLive(resized.current);
+      const outcome = await readLive(resized.current.blob);
       if (!outcome.ok) {
         setError(outcome.message);
         return;
@@ -116,6 +120,7 @@ export default function CaptureStep({
         imageUrl: previewUrl,
         imageAlt: "The photo of the notebook page you chose",
         isSample: false,
+        quality: resized.current.quality,
       });
     } finally {
       setBusy(false);

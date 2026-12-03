@@ -37,6 +37,8 @@ Return one row for every written line of the page, in page order:
 - item: what was bought or what the line is for, or null if not written.
 - amountSen: the amount in ringgit converted to an integer number of sen (RM 12.50 is 1250). Never use decimals.
 - isPayment: true when the line records a payment received from the customer (for example "bayar", "paid", "settle"), false when it records a debt.
+- rawName: the customer's name copied exactly as written, letter by letter. Write "?" in place of any letter you cannot read. Empty string if nothing is written.
+- rawAmount: the amount copied exactly as written, with the same punctuation (for example "12.50", "RM 8", "35/-", "12-50"). Write "?" in place of any digit you cannot read. Empty string if nothing is written. amountSen must be this amount converted to sen.
 - nameConfidence: a number from 0 to 1 for how sure you are of the name.
 - amountConfidence: a number from 0 to 1 for how sure you are of the amount.
 Use a lower confidence whenever the handwriting is unclear, a digit could be read two ways, or you are guessing.
@@ -56,6 +58,8 @@ const FIELD_ORDER = [
   "isPayment",
   "nameConfidence",
   "amountConfidence",
+  "rawName",
+  "rawAmount",
 ];
 
 export const modelResponseSchema: ResponseJsonSchema = {
@@ -73,6 +77,8 @@ export const modelResponseSchema: ResponseJsonSchema = {
           isPayment: { type: "boolean" },
           nameConfidence: { type: "number" },
           amountConfidence: { type: "number" },
+          rawName: { type: "string" },
+          rawAmount: { type: "string" },
         },
         required: FIELD_ORDER,
         propertyOrdering: FIELD_ORDER,

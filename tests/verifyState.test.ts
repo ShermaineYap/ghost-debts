@@ -95,3 +95,20 @@ describe("verify state", () => {
     );
   });
 });
+
+describe("poor photo", () => {
+  it("keeps every cell haunted until resolved, and confirm works on them", async () => {
+    const { initVerifyState, confirmCell } = await import("@/lib/verifyState");
+    const { unresolvedCells, cellKey } = await import("@/lib/haunt");
+    const rows = [{
+      id: "a", date: null, customerName: "A", item: null, amountSen: 100, isPayment: false,
+      nameConfidence: 1, amountConfidence: 1, rawAmount: "1.00", rawName: "A",
+    }];
+    const quality = { sharpness: 0, contrast: 0, longSide: 500, poor: true, reasons: ["low_resolution" as const] };
+    const st = initVerifyState(rows, quality);
+    expect(unresolvedCells(st.rows, st.resolved, st.quality)).toHaveLength(2);
+    const next = confirmCell(confirmCell(st, cellKey("a", "name")), cellKey("a", "amount"));
+    expect(unresolvedCells(next.rows, next.resolved, next.quality)).toHaveLength(0);
+    expect(unresolvedCells(initVerifyState(rows).rows, new Set())).toHaveLength(0);
+  });
+});

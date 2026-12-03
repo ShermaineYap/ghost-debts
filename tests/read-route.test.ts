@@ -14,6 +14,8 @@ const validReading = {
       isPayment: false,
       nameConfidence: 0.9,
       amountConfidence: 0.7,
+      rawName: "Kak Lina",
+      rawAmount: "4.50",
     },
   ],
   pageTotalSen: null,
@@ -165,5 +167,14 @@ describe("read route", () => {
     await handleReadPage(jpeg(), d2);
     for (const s of spies) expect(s).not.toHaveBeenCalled();
     spies.forEach((s) => s.mockRestore());
+  });
+
+  it("rejects a reading whose rows lack the raw text", async () => {
+    const { rawName: _n, rawAmount: _a, ...bare } = validReading.rows[0];
+    void _n; void _a;
+    const { deps: d } = deps(async () => JSON.stringify({ rows: [bare], pageTotalSen: null }));
+    const res = await handleReadPage(jpeg(), d);
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ error: "bad_reading" });
   });
 });

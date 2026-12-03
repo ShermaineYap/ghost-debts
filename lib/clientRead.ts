@@ -1,5 +1,6 @@
 import { ACCEPTED_TYPES, MAX_BYTES, targetSize } from "./image";
-import { readingSchema, type Reading } from "./schema";
+import { rgbaToGray, scoreQuality, type PageQuality } from "./quality";
+import { liveReadingSchema, type Reading } from "./schema";
 
 /** Messages shown to the owner, keyed by what went wrong. */
 export const MESSAGES = {
@@ -21,8 +22,17 @@ export function checkFile(file: { type: string; size: number }): string | null {
   return null;
 }
 
-/** Scale the photo to at most 1600 px on the long side and re-encode as JPEG. */
-export async function resizeImage(file: Blob): Promise<Blob> {
+export interface ResizedPhoto {
+  blob: Blob;
+  /** Null when the check could not run. Unknown is not treated as poor. */
+  quality: PageQuality | null;
+}
+
+/**
+ * Scale the photo to at most 1600 px on the long side, score its quality from
+ * the canvas pixels, and re-encode as JPEG.
+ */
+export async function resizeImage(file: Blob): Promise<ResizedPhoto> {
   const bitmap = await createImageBitmap(file);
   try {
     const { width, height } = targetSize(bitmap.width, bitmap.height);
@@ -32,13 +42,20 @@ export async function resizeImage(file: Blob): Promise<Blob> {
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("no canvas");
     ctx.drawImage(bitmap, 0, 0, width, height);
-    return await new Promise<Blob>((resolve, reject) => {
+    let quality: PageQuality | null = null;
+    try {
+      quality = scoreQuality(rgbaToGray(ctx.getImageData(0, 0, width, height).data), width, height);
+    } catch {
+      quality = null;
+    }
+    const blob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(new Error("encode failed"))),
+        (b) => (b ? resolve(b) : reject(new Error("encode failed"))),
         "image/jpeg",
         0.85,
       );
     });
+    return { blob, quality };
   } finally {
     bitmap.close();
   }
@@ -88,7 +105,7 @@ export async function readLive(
     const code = (data as { error?: unknown } | null)?.error;
     return { ok: false, message: messageForError(code) };
   }
-  const parsed = readingSchema.safeParse(data);
+  const parsed = liveReadingSchema.safeParse(data);
   if (!parsed.success) return { ok: false, message: MESSAGES.badReading };
   if (parsed.data.rows.length === 0) return { ok: false, message: MESSAGES.noRows };
   return { ok: true, reading: parsed.data };

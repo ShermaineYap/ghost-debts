@@ -20,7 +20,7 @@ const reply = (body: unknown, status = 200) =>
   vi.fn(async () => new Response(JSON.stringify(body), { status })) as unknown as typeof fetch;
 
 const good = {
-  rows: [{ date: null, customerName: "A", item: null, amountSen: 1, isPayment: false, nameConfidence: 1, amountConfidence: 1 }],
+  rows: [{ date: null, customerName: "A", item: null, amountSen: 1, isPayment: false, nameConfidence: 1, amountConfidence: 1, rawName: "A", rawAmount: "0.01" }],
   pageTotalSen: null,
 };
 

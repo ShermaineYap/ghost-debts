@@ -43,7 +43,7 @@ export default function ScanFlow() {
     setStage({
       name: "verify",
       page,
-      state: initVerifyState(toVerifyRows(page.reading)),
+      state: initVerifyState(toVerifyRows(page.reading), page.quality),
     });
   }
 
@@ -59,6 +59,7 @@ export default function ScanFlow() {
       imageUrl: out.imageUrl,
       imageAlt: out.imageAlt,
       isSample: true,
+      quality: null,
     });
   }
 
@@ -122,6 +123,7 @@ export default function ScanFlow() {
       onSave={() => {
         const result = saveConfirmedPage(state.rows, state.resolved, browserStore(), {
           isSample: page.isSample,
+          quality: state.quality,
         });
         if (result.ok) {
           setSaveError(null);

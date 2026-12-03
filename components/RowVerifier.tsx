@@ -1,9 +1,8 @@
 "use client";
 
-import { cellKey, unresolvedCells } from "@/lib/haunt";
+import { cellKey, hauntReasons, reasonLabel, unresolvedCells } from "@/lib/haunt";
 import { formatRm } from "@/lib/money";
 import type { VerifyState } from "@/lib/verifyState";
-import { isHaunted } from "@/lib/haunt";
 import { reconcile } from "@/lib/reconcile";
 import { useState } from "react";
 import HauntedCell, { CellEditor } from "./HauntedCell";
@@ -42,7 +41,7 @@ export default function RowVerifier({
   onSave,
   onCancel,
 }: RowVerifierProps) {
-  const left = unresolvedCells(state.rows, state.resolved).length;
+  const left = unresolvedCells(state.rows, state.resolved, state.quality).length;
   const empty = state.rows.length === 0;
   const blocked = left > 0 || empty;
   const reconciled = reconcile(state.rows, pageTotalSen);
@@ -68,6 +67,12 @@ export default function RowVerifier({
         </p>
       )}
 
+      {state.quality?.poor && (
+        <p role="alert" className="rounded-lg border border-amber-300 bg-amber-950/50 p-3 text-sm font-semibold">
+          This photo is hard to read: retake it, or check every amount.
+        </p>
+      )}
+
       <details className="rounded-lg border border-zinc-700 p-3">
         <summary className="min-h-11 cursor-pointer py-2">Show the page photo</summary>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -86,6 +91,7 @@ export default function RowVerifier({
         {state.rows.map((row) => {
           const nameKey = cellKey(row.id, "name");
           const amountKey = cellKey(row.id, "amount");
+          const reasons = hauntReasons(row, state.quality);
           const menuOpen = menuFor === row.id;
           const editingHere = editing?.id === row.id ? editing.field : null;
           return (
@@ -173,7 +179,8 @@ export default function RowVerifier({
                 <HauntedCell
                   label="Name"
                   display={row.customerName}
-                  haunted={isHaunted(row.nameConfidence)}
+                  haunted={reasons.name.length > 0}
+                  reasons={reasons.name.map(reasonLabel)}
                   resolved={state.resolved.has(nameKey)}
                   corrected={state.corrected.has(nameKey)}
                   onConfirm={() => onConfirm(nameKey)}
@@ -183,7 +190,8 @@ export default function RowVerifier({
                   label="Amount"
                   display={formatRm(row.amountSen)}
                   align="right"
-                  haunted={isHaunted(row.amountConfidence)}
+                  haunted={reasons.amount.length > 0}
+                  reasons={reasons.amount.map(reasonLabel)}
                   resolved={state.resolved.has(amountKey)}
                   corrected={state.corrected.has(amountKey)}
                   onConfirm={() => onConfirm(amountKey)}

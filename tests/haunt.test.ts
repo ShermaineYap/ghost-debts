@@ -170,7 +170,7 @@ describe("hauntReasons", () => {
   });
 
   it("skips the raw check when there is no raw text (demo readings)", () => {
-    const { rawAmount: _a, rawName: _n, ...bare } = base;
+    const bare = { amountSen: 1250, nameConfidence: 0.95, amountConfidence: 0.95 };
     expect(hauntReasons(bare, good)).toEqual({ name: [], amount: [] });
   });
 

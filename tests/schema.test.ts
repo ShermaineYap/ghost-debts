@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { readingSchema } from "@/lib/schema";
+import { liveReadingSchema, readingSchema } from "@/lib/schema";
 import { readingArb, rowArb } from "./helpers";
 
 describe("readingSchema", () => {
@@ -70,5 +70,22 @@ describe("readingSchema", () => {
     expect(readingSchema.safeParse({ rows: [], pageTotalSen: -5 }).success).toBe(false);
     expect(readingSchema.safeParse({ rows: [] }).success).toBe(false);
     expect(readingSchema.safeParse({ rows: [], pageTotalSen: null }).success).toBe(true);
+  });
+});
+
+describe("liveReadingSchema", () => {
+  const row = {
+    date: null, customerName: "A", item: null, amountSen: 100, isPayment: false,
+    nameConfidence: 0.9, amountConfidence: 0.9,
+  };
+  it("requires rawAmount and rawName on every row; readingSchema does not", () => {
+    expect(readingSchema.safeParse({ rows: [row], pageTotalSen: null }).success).toBe(true);
+    expect(liveReadingSchema.safeParse({ rows: [row], pageTotalSen: null }).success).toBe(false);
+    expect(
+      liveReadingSchema.safeParse({ rows: [{ ...row, rawAmount: "1.00" }], pageTotalSen: null }).success,
+    ).toBe(false);
+    expect(
+      liveReadingSchema.safeParse({ rows: [{ ...row, rawAmount: "1.00", rawName: "A" }], pageTotalSen: null }).success,
+    ).toBe(true);
   });
 });

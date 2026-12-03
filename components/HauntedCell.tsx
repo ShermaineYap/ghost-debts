@@ -11,6 +11,8 @@ export interface HauntedCellProps {
   /** What the cell shows. */
   display: string;
   haunted: boolean;
+  /** Why the cell is haunted, shown as short labels. */
+  reasons?: string[];
   resolved: boolean;
   corrected: boolean;
   align?: "left" | "right";
@@ -26,6 +28,7 @@ export default function HauntedCell({
   label,
   display,
   haunted,
+  reasons = [],
   resolved,
   corrected,
   align = "left",
@@ -45,6 +48,9 @@ export default function HauntedCell({
           <span className="sr-only">Haunted {lower}: </span>
           <span className="min-w-0 break-words">{display}</span>
         </p>
+        {reasons.length > 0 && (
+          <p className="text-xs font-semibold text-[#e2ffee]">Why: {reasons.join(", ")}</p>
+        )}
         <div className="flex gap-1.5">
           <button
             type="button"
