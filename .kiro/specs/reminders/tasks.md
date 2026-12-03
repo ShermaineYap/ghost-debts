@@ -14,7 +14,7 @@ Depends on `ledger-maths` tasks 1 to 2. Commit after each numbered group. Run `n
   - [x] 2.2 `components/RemindPanel.tsx`: Remind button (balance above 0 only), language switch with edit-replacement warning, editable text area, optional phone, Open WhatsApp link, disabled reasons, "you press send" copy.
     - _Requirements: 2.7 to 2.9, 3.1, 3.2, 4.7, 4.8, 5.1 to 5.3, 6.1 to 6.3_
 
-- [ ] 3. Checks
-  - [ ] 3.1 `npm test`, `npm run lint`, `npm run build`. Grep `lib/reminder.ts` and the reminder components for `console.`, `fetch(`, `localStorage` and `window.open`.
+- [x] 3. Checks
+  - [x] 3.1 `npm test`, `npm run lint`, `npm run build`. Grep `lib/reminder.ts` and the reminder components for `console.`, `fetch(`, `localStorage` and `window.open`.
     - _Requirements: 5.2, 6.1, 6.2, 7.5_
-  - [ ] 3.2 Update `README.md` only if the run steps changed (they have not). Push.
+  - [x] 3.2 Update `README.md` only if the run steps changed (they have not). Push.
