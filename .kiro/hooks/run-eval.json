@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run evaluation",
+      "description": "Manual. Runs eval/run-eval.ts against eval/pages and eval/truth, then rewrites eval/results.md and eval/results.json. Needs GEMINI_API_KEY.",
+      "trigger": "Manual",
+      "action": { "type": "command", "command": "npm run eval" },
+      "timeout": 900
+    }
+  ]
+}

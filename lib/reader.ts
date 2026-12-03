@@ -107,12 +107,13 @@ export function readPage(
   bytes: Uint8Array,
   client: ReaderClient,
   signal: AbortSignal,
+  mimeType = "image/jpeg",
 ): Promise<string | undefined> {
   return client.generateText({
     model: READER_MODEL,
     prompt: PROMPT,
     imageBase64: Buffer.from(bytes).toString("base64"),
-    mimeType: "image/jpeg",
+    mimeType,
     schema: modelResponseSchema,
     signal,
   });

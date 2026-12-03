@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests after each spec task",
+      "description": "After a spec task completes, run the full test suite and report any failure before the next task starts.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task just finished. Run `npm test` from the repository root now. If every test passes, say so in one line. If any test fails, list each failing test file and test name with its error message, say which files of the finished task most likely caused it, and do not mark the task as done or start the next task until the failure is fixed or the user says to continue."
+      }
+    }
+  ]
+}
