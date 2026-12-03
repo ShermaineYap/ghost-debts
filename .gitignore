@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.vercel/
+coverage/
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+# Do NOT ignore .kiro/ — the hackathon requires it in the repo.
