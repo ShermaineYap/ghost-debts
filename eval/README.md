@@ -18,11 +18,20 @@ TOTAL,,,250,
 ## Run
 ```
 npm run eval        # needs GEMINI_API_KEY in the environment or .env.local
+
+# read through the deployed route instead of calling Gemini (no key needed;
+# the route must return rawAmount and rawName for every row)
+EVAL_ENDPOINT=https://<your-site>/api/read-page npm run eval
+
+# the study set, written next to the study files so eval/results.md is untouched
+EVAL_ENDPOINT=https://<your-site>/api/read-page EVAL_PAGES=eval/study/hard \
+  EVAL_TRUTH=eval/study/truth EVAL_OUT=eval/study/out-hard npm run eval
 ```
-Writes `eval/results.md` and `eval/results.json`. Pages without a CSV are skipped with a warning.
+Writes `results.md` and `results.json` (default `eval/`, or `EVAL_OUT`). Pages without a CSV are skipped with a warning. `EVAL_PAGES` and `EVAL_TRUTH` change the page and truth folders.
 
 ## What is measured
 - Exact amount accuracy and name accuracy (case and space insensitive), matched by row order.
-- Flag capture rate: of the name and amount cells the reader got wrong, the share it marked haunted (confidence below 0.8).
+- Flag capture rate: of the name and amount cells the reader got wrong, the share the app would haunt. It uses the same `hauntReasons` rule as the app: photo quality (computed from the JPEG with `jpeg-js`, same `scoreQuality`), raw text cross-check (`rawAmount`, `rawName`), and confidence below 0.8.
+- Haunted cells that were actually right: the cost of the extra signals. A poor photo haunts every cell on the page, by design.
 - Average seconds per page.
 - `score.ts` holds the pure scoring code; `run-eval.ts` does the reading and file writing.

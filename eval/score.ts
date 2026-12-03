@@ -2,7 +2,8 @@
  * Pure scoring for the measured study. No network, no file access, so it can
  * be checked without a Gemini key. run-eval.ts does the reading and writing.
  */
-import { isHaunted } from "../lib/haunt";
+import { hauntReasons, reasonLabel, type HauntReason } from "../lib/haunt";
+import type { PageQuality } from "../lib/quality";
 import type { Reading } from "../lib/schema";
 
 export interface TruthRow {
@@ -110,6 +111,8 @@ export interface WrongCell {
   /** Null for fields that carry no confidence. */
   confidence: number | null;
   flagged: boolean;
+  /** Why the app would haunt this cell; empty when it would not. */
+  reasons: HauntReason[];
 }
 
 export interface FieldTally {
@@ -131,6 +134,8 @@ export interface PageScore {
   /** Haunted cells that were in fact right. */
   hauntedButRight: number;
   totalCheck: { truthSen: number; readSen: number | null; correct: boolean } | null;
+  /** Photo quality used for the haunt rule; null when not computed. */
+  quality: PageQuality | null;
   wrongCells: WrongCell[];
 }
 
@@ -142,8 +147,16 @@ const emptyFields = (): Record<Field, FieldTally> => ({
   isPayment: { correct: 0, total: 0 },
 });
 
-/** Compare a reading with the truth, matching rows by position. */
-export function scorePage(truth: Truth, reading: Reading): PageScore {
+/**
+ * Compare a reading with the truth, matching rows by position. A cell is
+ * "flagged" when the app's `hauntReasons` rule would haunt it, given the
+ * page photo quality (null when unknown).
+ */
+export function scorePage(
+  truth: Truth,
+  reading: Reading,
+  quality: PageQuality | null = null,
+): PageScore {
   const score: PageScore = {
     truthRows: truth.rows.length,
     readRows: reading.rows.length,
@@ -154,12 +167,14 @@ export function scorePage(truth: Truth, reading: Reading): PageScore {
     wrongFlagged: 0,
     hauntedButRight: 0,
     totalCheck: null,
+    quality,
     wrongCells: [],
   };
 
   truth.rows.forEach((t, i) => {
     const r = reading.rows[i];
     // A missing row counts as wrong in every field. It has no confidence, so it cannot be flagged.
+    const reasons = r ? hauntReasons(r, quality) : null;
     const cells: Record<Field, { ok: boolean; truth: string; read: string; confidence: number | null }> = {
       name: {
         ok: !!r && normName(r.customerName) === normName(t.customerName),
@@ -195,7 +210,9 @@ export function scorePage(truth: Truth, reading: Reading): PageScore {
     for (const field of FIELDS) {
       const c = cells[field];
       score.fields[field].total++;
-      const flagged = c.confidence !== null && isHaunted(c.confidence);
+      const cellWhy: HauntReason[] =
+        reasons && (field === "name" || field === "amount") ? reasons[field] : [];
+      const flagged = cellWhy.length > 0;
       if (c.ok) {
         score.fields[field].correct++;
         if (flagged) score.hauntedButRight++;
@@ -212,6 +229,7 @@ export function scorePage(truth: Truth, reading: Reading): PageScore {
         read: c.read,
         confidence: c.confidence,
         flagged,
+        reasons: cellWhy,
       });
     }
   });
@@ -228,6 +246,10 @@ export function scorePage(truth: Truth, reading: Reading): PageScore {
 
 const ratio = (num: number, den: number): number | null => (den === 0 ? null : num / den);
 
+/** Text for a list of haunt reasons, as the app shows them. */
+export const describeReasons = (reasons: readonly HauntReason[]): string =>
+  reasons.length === 0 ? "none" : reasons.map(reasonLabel).join(", ");
+
 export interface Summary {
   pages: number;
   rows: number;
@@ -242,6 +264,8 @@ export interface Summary {
   hauntedButRight: number;
   fields: Record<Field, FieldTally>;
   totalCheck: { correct: number; total: number } | null;
+  /** Pages whose photo was judged poor. */
+  poorPages: number;
 }
 
 /** Pool the cells of several pages. Overall figures are per cell, not an average of page averages. */
@@ -254,8 +278,10 @@ export function summarise(scores: readonly PageScore[]): Summary {
     wrongFlagged = 0,
     hauntedButRight = 0,
     totals = 0,
-    totalsRight = 0;
+    totalsRight = 0,
+    poorPages = 0;
   for (const s of scores) {
+    if (s.quality?.poor) poorPages++;
     rows += s.truthRows;
     missingRows += s.missingRows;
     extraRows += s.extraRows;
@@ -284,5 +310,6 @@ export function summarise(scores: readonly PageScore[]): Summary {
     hauntedButRight,
     fields,
     totalCheck: totals === 0 ? null : { correct: totalsRight, total: totals },
+    poorPages,
   };
 }
