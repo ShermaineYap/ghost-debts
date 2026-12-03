@@ -121,7 +121,8 @@ describe("read route", () => {
     expect(await res.json()).toEqual({
       error: "reader_failed",
       reason: "upstream_error",
-      model: "gemini-3.8-flash",
+      model: "gemini-3.6-flash",
+      tried: [["gemini-3.6-flash", "upstream_error"]],
     });
   });
 
@@ -129,7 +130,12 @@ describe("read route", () => {
     const { deps: d } = deps(() => new Promise(() => {}), { timeoutMs: 20 });
     const res = await handleReadPage(jpeg(), d);
     expect(res.status).toBe(502);
-    expect(await res.json()).toEqual({ error: "reader_failed", reason: "timeout" });
+    expect(await res.json()).toEqual({
+      error: "reader_failed",
+      reason: "timeout",
+      model: "gemini-3.6-flash",
+      tried: [["gemini-3.6-flash", "timeout"]],
+    });
   });
 
   it("never puts the key in any response", async () => {

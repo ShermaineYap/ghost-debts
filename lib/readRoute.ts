@@ -60,18 +60,21 @@ export async function handleReadPage(
   let text: string | undefined;
   let model: string;
   try {
-    const aborted = new Promise<never>((_, reject) => {
-      controller.signal.addEventListener("abort", () => reject(new Error("timeout")));
-    });
-    ({ text, model } = await Promise.race([
-      readPageWithModel(bytes, deps.createClient(deps.apiKey), controller.signal),
-      aborted,
-    ]));
+    ({ text, model } = await readPageWithModel(
+      bytes,
+      deps.createClient(deps.apiKey),
+      controller.signal,
+    ));
   } catch (err) {
-    // Diagnostic is built only from a status code and a model id from our own chain.
+    // Diagnostic holds only HTTP statuses and model ids from our own chain.
     if (err instanceof ReaderError) {
       return json(
-        { error: "reader_failed", reason: err.reason, ...(err.model && { model: err.model }) },
+        {
+          error: "reader_failed",
+          reason: err.reason,
+          ...(err.model && { model: err.model }),
+          ...(err.tried.length > 0 && { tried: err.tried }),
+        },
         502,
       );
     }

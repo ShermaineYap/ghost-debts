@@ -1,17 +1,33 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 /**
- * Models tried in order. A later model is used only when the earlier one is
- * rejected for access, quota or availability reasons (see shouldFallBack).
+ * Models tried in order: older stable ones first, since they are less loaded.
+ * A later model is used when the earlier one fails with a status in
+ * FALLBACK_STATUSES, or with a per-attempt timeout.
  */
 export const READER_MODELS = [
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
   "gemini-3.8-flash",
   "gemini-3.7-flash",
-  "gemini-2.5-flash",
+  "gemini-3.5-flash-lite",
 ] as const;
 
-/** The preferred model. Change the chain above only. */
+/** The preferred (first) model. Change the chain above only. */
 export const READER_MODEL = READER_MODELS[0];
+
+/** Cap on one model attempt. The route's overall budget still applies. */
+export const ATTEMPT_TIMEOUT_MS = 10_000;
+
+export type ReaderThinking = "MINIMAL" | "LOW";
+
+/**
+ * Lowest thinking level per model, to cut latency. Gemini 3.8 Flash rejects
+ * MINIMAL (LOW is its lowest); the other Gemini 3 models take MINIMAL.
+ */
+export function thinkingFor(model: string): ReaderThinking {
+  return model === "gemini-3.8-flash" ? "LOW" : "MINIMAL";
+}
 
 export const PROMPT = `You are reading one photographed page of a handwritten credit notebook from a small Malaysian shop (buku 555). Names and items may be in Malay, English or Chinese.
 
@@ -74,6 +90,7 @@ export interface ReadRequest {
   imageBase64: string;
   mimeType: string;
   schema: ResponseJsonSchema;
+  thinking: ReaderThinking;
   signal: AbortSignal;
 }
 
@@ -101,6 +118,7 @@ export function createGeminiClient(apiKey: string): ReaderClient {
           responseMimeType: "application/json",
           responseJsonSchema: req.schema,
           temperature: 0,
+          thinkingConfig: { thinkingLevel: ThinkingLevel[req.thinking] },
           abortSignal: req.signal,
         },
       });
@@ -109,20 +127,17 @@ export function createGeminiClient(apiKey: string): ReaderClient {
   };
 }
 
-/** HTTP statuses that mean "this model is not usable for this key", so try the next. */
-const FALLBACK_STATUSES = new Set([400, 403, 404, 429]);
+/** HTTP statuses after which the next model is tried (access, quota, availability). */
+const FALLBACK_STATUSES = new Set([400, 403, 404, 429, 500, 502, 503, 504]);
 
-/** Transient server-side statuses: retry the same model once, then move on. */
-const TRANSIENT_STATUSES = new Set([500, 502, 503, 504]);
+export type Tried = Array<[model: string, reason: string]>;
 
-/** Pause before the single same-model retry. */
-export const RETRY_DELAY_MS = 600;
-
-/** Error carrying only a short, safe description: never message text, bytes or the key. */
+/** Error carrying only safe data: model ids from our chain and short reasons. Never message text, bytes or the key. */
 export class ReaderError extends Error {
   constructor(
     readonly reason: string,
     readonly model: string | undefined,
+    readonly tried: Tried = [],
   ) {
     super(reason);
     this.name = "ReaderError";
@@ -144,14 +159,9 @@ function looksLikeModelUnavailable(err: unknown): boolean {
   return /model[^.]{0,80}(not found|not supported|unavailable|does not exist)|not_found/i.test(msg);
 }
 
-export function isTransient(err: unknown): boolean {
-  const status = statusOf(err);
-  return status !== undefined && TRANSIENT_STATUSES.has(status);
-}
-
 export function shouldFallBack(err: unknown): boolean {
   const status = statusOf(err);
-  if (status !== undefined) return FALLBACK_STATUSES.has(status) || TRANSIENT_STATUSES.has(status);
+  if (status !== undefined) return FALLBACK_STATUSES.has(status);
   return looksLikeModelUnavailable(err);
 }
 
@@ -162,28 +172,16 @@ export function safeReason(err: unknown): string {
   return looksLikeModelUnavailable(err) ? "model_unavailable" : "upstream_error";
 }
 
-/** Resolves after ms, or early when the signal aborts. */
-function sleep(ms: number, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve) => {
-    if (signal.aborted) return resolve();
-    const done = () => {
-      clearTimeout(t);
-      signal.removeEventListener("abort", done);
-      resolve();
-    };
-    const t = setTimeout(done, ms);
-    signal.addEventListener("abort", done);
-  });
-}
-
 export interface ReadResult {
   text: string | undefined;
   model: string;
 }
 
 /**
- * Asks the model to read the page, walking the model chain. Throws a
- * ReaderError (safe reason and model id only) when every usable model failed.
+ * Asks the model to read the page, walking the model chain. Each attempt is
+ * capped at attemptTimeoutMs and also ends when the overall signal aborts.
+ * Throws a ReaderError (safe reason, last model, tried list) when no model
+ * produced text.
  */
 export async function readPageWithModel(
   bytes: Uint8Array,
@@ -191,36 +189,51 @@ export async function readPageWithModel(
   signal: AbortSignal,
   mimeType = "image/jpeg",
   models: readonly string[] = READER_MODELS,
-  retryDelayMs = RETRY_DELAY_MS,
+  attemptTimeoutMs = ATTEMPT_TIMEOUT_MS,
 ): Promise<ReadResult> {
   const imageBase64 = Buffer.from(bytes).toString("base64");
-  let last: ReaderError | undefined;
+  const tried: Tried = [];
   for (const model of models) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const text = await client.generateText({
+    if (signal.aborted) throw new ReaderError("timeout", tried.at(-1)?.[0], tried);
+    const attempt = new AbortController();
+    const onOverall = () => attempt.abort();
+    signal.addEventListener("abort", onOverall);
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      attempt.abort();
+    }, attemptTimeoutMs);
+    // Fake or misbehaving clients may ignore the signal, so race it explicitly.
+    const stopped = new Promise<never>((_, reject) =>
+      attempt.signal.addEventListener("abort", () => reject(new Error("aborted"))),
+    );
+    stopped.catch(() => {});
+    try {
+      const text = await Promise.race([
+        client.generateText({
           model,
           prompt: PROMPT,
           imageBase64,
           mimeType,
           schema: modelResponseSchema,
-          signal,
-        });
-        return { text, model };
-      } catch (err) {
-        last = new ReaderError(signal.aborted ? "timeout" : safeReason(err), model);
-        if (signal.aborted || !shouldFallBack(err)) throw last;
-        // One quick retry on the same model for transient 5xx, then next model.
-        if (attempt === 0 && isTransient(err)) {
-          await sleep(retryDelayMs, signal);
-          if (signal.aborted) throw new ReaderError("timeout", model);
-          continue;
-        }
-        break;
-      }
+          thinking: thinkingFor(model),
+          signal: attempt.signal,
+        }),
+        stopped,
+      ]);
+      return { text, model };
+    } catch (err) {
+      const reason = signal.aborted ? "timeout" : timedOut ? "attempt_timeout" : safeReason(err);
+      tried.push([model, reason]);
+      if (signal.aborted) throw new ReaderError("timeout", model, tried);
+      if (!timedOut && !shouldFallBack(err)) throw new ReaderError(reason, model, tried);
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", onOverall);
     }
   }
-  throw last ?? new ReaderError("no_model", undefined);
+  const [model, reason] = tried.at(-1) ?? [undefined, "no_model"];
+  throw new ReaderError(reason, model, tried);
 }
 
 /** Raw JSON text only. */
