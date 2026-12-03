@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100" width="800" height="1100" role="img">
+<title>Made-up sample notebook page with invented customer names</title>
+<rect width="800" height="1100" fill="#e9e2cf"/>
+<rect x="30" y="30" width="740" height="1040" rx="6" fill="#f8f4e6" stroke="#b9b098"/>
+<line x1="110" y1="30" x2="110" y2="1070" stroke="#c0504d" stroke-width="2" opacity=".7"/>
+<line x1="30" y1="150" x2="770" y2="150" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="194" x2="770" y2="194" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="238" x2="770" y2="238" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="282" x2="770" y2="282" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="326" x2="770" y2="326" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="370" x2="770" y2="370" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="414" x2="770" y2="414" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="458" x2="770" y2="458" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="502" x2="770" y2="502" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="546" x2="770" y2="546" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="590" x2="770" y2="590" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="634" x2="770" y2="634" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="678" x2="770" y2="678" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="722" x2="770" y2="722" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="766" x2="770" y2="766" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="810" x2="770" y2="810" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="854" x2="770" y2="854" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="898" x2="770" y2="898" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="942" x2="770" y2="942" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="986" x2="770" y2="986" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<line x1="30" y1="1030" x2="770" y2="1030" stroke="#8fb3d9" stroke-width="1.5" opacity=".7"/>
+<text x="130" y="105" font-size="34" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive">Buku 555 (contoh)</text>
+<g transform="rotate(-0.6 400 140)">
+<text x="125" y="140" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">1/12</text>
+<text x="200" y="140" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Kak Lina</text>
+<text x="440" y="140" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">gula, minyak</text>
+<text x="640" y="140" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">12.50</text>
+</g>
+<g transform="rotate(0.0 400 184)">
+<text x="125" y="184" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">1/12</text>
+<text x="200" y="184" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Pak Hamid</text>
+<text x="440" y="184" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">rokok</text>
+<text x="640" y="184" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">18.00</text>
+</g>
+<g transform="rotate(0.6 400 228)">
+<text x="125" y="228" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">2/12</text>
+<text x="200" y="228" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Auntie Mei</text>
+<text x="440" y="228" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">telur</text>
+<text x="640" y="228" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">8.90</text>
+</g>
+<g transform="rotate(-0.6 400 272)">
+<text x="125" y="272" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">2/12</text>
+<text x="200" y="272" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Abang Roslan</text>
+<text x="440" y="272" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">beras 10kg</text>
+<text x="640" y="272" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">32.00</text>
+</g>
+<g transform="rotate(0.0 400 316)">
+<text x="125" y="316" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">2/12</text>
+<text x="200" y="316" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Kak Lina</text>
+<text x="440" y="316" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">bayar</text>
+<text x="640" y="316" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">-10.00</text>
+</g>
+<g transform="rotate(0.6 400 360)">
+<text x="125" y="360" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">3/12</text>
+<text x="200" y="360" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Cikgu Salmah</text>
+<text x="440" y="360" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">roti</text>
+<text x="640" y="360" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">4.50</text>
+</g>
+<g transform="rotate(-0.6 400 404)">
+<text x="125" y="404" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">3/12</text>
+<text x="200" y="404" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Pak Hamid</text>
+<text x="440" y="404" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">air tin</text>
+<text x="640" y="404" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">6.00</text>
+</g>
+<g transform="rotate(0.0 400 448)">
+<text x="125" y="448" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">3/12</text>
+<text x="200" y="448" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Auntie Mei</text>
+<text x="440" y="448" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">sabun</text>
+<text x="640" y="448" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">12.75</text>
+</g>
+<g transform="rotate(0.6 400 492)">
+<text x="125" y="492" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">3/12</text>
+<text x="200" y="492" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Abang Roslan</text>
+<text x="440" y="492" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">bayar</text>
+<text x="640" y="492" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">-20.00</text>
+</g>
+<line x1="600" y1="536" x2="750" y2="536" stroke="#1f3a8a" stroke-width="2"/>
+<text x="470" y="576" fill="#1f3a8a" font-family="'Segoe Script','Bradley Hand','Comic Sans MS',cursive" font-size="26">Jumlah  95.65</text>
+</svg>

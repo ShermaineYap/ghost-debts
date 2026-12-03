@@ -1,0 +1,14 @@
+{
+  "rows": [
+    { "date": "1/12", "customerName": "Kak Lina", "item": "gula, minyak", "amountSen": 1250, "isPayment": false, "nameConfidence": 0.96, "amountConfidence": 0.93 },
+    { "date": "1/12", "customerName": "Pak Hamid", "item": "rokok", "amountSen": 1800, "isPayment": false, "nameConfidence": 0.94, "amountConfidence": 0.9 },
+    { "date": "2/12", "customerName": "Auntie Mei", "item": "telur", "amountSen": 890, "isPayment": false, "nameConfidence": 0.91, "amountConfidence": 0.62 },
+    { "date": "2/12", "customerName": "Abang Roslan", "item": "beras 10kg", "amountSen": 3200, "isPayment": false, "nameConfidence": 0.55, "amountConfidence": 0.88 },
+    { "date": "2/12", "customerName": "Kak Lina", "item": "bayar", "amountSen": 1000, "isPayment": true, "nameConfidence": 0.95, "amountConfidence": 0.92 },
+    { "date": "3/12", "customerName": "Cikgu Salmah", "item": "roti", "amountSen": 450, "isPayment": false, "nameConfidence": 0.9, "amountConfidence": 0.97 },
+    { "date": "3/12", "customerName": "Pak Hamid", "item": "air tin", "amountSen": 600, "isPayment": false, "nameConfidence": 0.93, "amountConfidence": 0.74 },
+    { "date": "3/12", "customerName": "Auntie Mei", "item": "sabun", "amountSen": 1275, "isPayment": false, "nameConfidence": 0.88, "amountConfidence": 0.85 },
+    { "date": "3/12", "customerName": "Abang Roslan", "item": "bayar", "amountSen": 2000, "isPayment": true, "nameConfidence": 0.78, "amountConfidence": 0.9 }
+  ],
+  "pageTotalSen": 9565
+}
