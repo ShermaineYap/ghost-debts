@@ -34,6 +34,6 @@ Commit after each numbered group. Run `npm test` before each commit.
   - [x] 5.2 `components/LedgerHome.tsx` and use it in `app/page.tsx`: owing list with total, "Laid to rest", empty state, unreadable state, Snap a page, Clear sample pages with confirm.
     - _Requirements: 8.1 to 8.7, 9.1, 9.6_
 
-- [ ] 6. Checks
-  - [ ] 6.1 `npm test`, `npm run lint`, `npm run build`. Confirm `lib/ledger.ts`, `lib/reconcile.ts`, `lib/money.ts` import nothing from React or Next and do not touch `window`.
+- [x] 6. Checks
+  - [x] 6.1 `npm test`, `npm run lint`, `npm run build`. Confirm `lib/ledger.ts`, `lib/reconcile.ts`, `lib/money.ts` import nothing from React or Next and do not touch `window`.
     - _Requirements: 10.2, 10.3_

@@ -33,8 +33,8 @@ export function formatRm(sen: number): string {
   if (!Number.isSafeInteger(sen) || sen < 0) {
     throw new RangeError("sen must be a non-negative safe integer");
   }
-  const whole = Math.floor(sen / 100);
   const cents = sen % 100;
+  const whole = (sen - cents) / 100; // exact: sen - cents is a multiple of 100
   const grouped = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return `RM ${grouped}.${String(cents).padStart(2, "0")}`;
 }
