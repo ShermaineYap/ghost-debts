@@ -7,7 +7,7 @@ import {
 } from "./reader";
 import { readingSchema } from "./schema";
 
-export const READ_TIMEOUT_MS = 30_000;
+export const READ_TIMEOUT_MS = 45_000;
 
 export interface ReadRouteDeps {
   apiKey: string | undefined;

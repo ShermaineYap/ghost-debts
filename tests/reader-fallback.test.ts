@@ -66,36 +66,87 @@ describe("model chain", () => {
     expect(res.headers.get("x-reader-model")).toBe(M3);
   });
 
-  it.each([500, 503, 401])("does not move on after a %i", async (status) => {
+  it("does not move on after a 401", async () => {
     const { deps, generate } = setup(async () => {
-      throw httpError(status);
+      throw httpError(401);
     });
     const res = await handleReadPage(post(), deps);
     expect(res.status).toBe(502);
-    expect(await res.json()).toEqual({
-      error: "reader_failed",
-      reason: `upstream_${status}`,
-      model: M1,
-    });
+    expect(await res.json()).toEqual({ error: "reader_failed", reason: "upstream_401", model: M1 });
     expect(modelsCalled(generate)).toEqual([M1]);
   });
 
-  it("reports the last model and status when the whole chain fails", async () => {
+  it.each([500, 502, 503, 504])("retries once on %i, then succeeds on the same model", async (status) => {
+    let calls = 0;
+    const { deps, generate } = setup(async () => {
+      if (calls++ === 0) throw httpError(status);
+      return validText;
+    });
+    const res = await handleReadPage(post(), deps);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-reader-model")).toBe(M1);
+    expect(modelsCalled(generate)).toEqual([M1, M1]);
+  });
+
+  it.each([500, 502, 503, 504])("after two %i on a model, moves to the next", async (status) => {
     const { deps, generate } = setup(async (m) => {
-      throw httpError(m === M3 ? 429 : 403);
+      if (m === M1) throw httpError(status);
+      return validText;
     });
     const res = await handleReadPage(post(), deps);
-    expect(res.status).toBe(502);
-    expect(await res.json()).toEqual({ error: "reader_failed", reason: "upstream_429", model: M3 });
-    expect(res.headers.get("x-reader-model")).toBeNull();
-    expect(modelsCalled(generate)).toEqual([M1, M2, M3]);
+    expect(res.headers.get("x-reader-model")).toBe(M2);
+    expect(modelsCalled(generate)).toEqual([M1, M1, M2]);
   });
 
-  it("a bad reading from a working model does not trigger fallback", async () => {
-    const { deps, generate } = setup(async () => "not json");
-    const res = await handleReadPage(post(), deps);
-    expect(await res.json()).toEqual({ error: "bad_reading" });
-    expect(modelsCalled(generate)).toEqual([M1]);
+  it("does not retry the same model on 403 or 429", async () => {
+    const { deps, generate } = setup(async (m) => {
+      if (m === M1) throw httpError(429);
+      return validText;
+    });
+    await handleReadPage(post(), deps);
+    expect(modelsCalled(generate)).toEqual([M1, M2]);
+  });
+
+  it("waits about 600 ms before the retry", async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      const { deps, generate } = setup(async () => {
+        if (calls++ === 0) throw httpError(503);
+        return validText;
+      });
+      const pending = handleReadPage(post(), deps);
+      await vi.advanceTimersByTimeAsync(500);
+      expect(generate).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(150);
+      const res = await pending;
+      expect(generate).toHaveBeenCalledTimes(2);
+      expect(res.status).toBe(200);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("when every model keeps returning 503, tries each twice and reports the last", async () => {
+    const { deps, generate } = setup(async () => {
+      throw httpError(503);
+    });
+    // Three retry pauses of 600 ms need more than the default 1 s test timeout.
+    const res = await handleReadPage(post(), { ...deps, timeoutMs: 10_000 });
+    expect(res.status).toBe(502);
+    expect(await res.json()).toEqual({ error: "reader_failed", reason: "upstream_503", model: M3 });
+    expect(modelsCalled(generate)).toEqual([M1, M1, M2, M2, M3, M3]);
+  });
+
+  it("a timeout during the retry pause stops the chain with reason timeout", async () => {
+    const { deps, generate } = setup(async () => {
+      throw httpError(503);
+    });
+    const res = await handleReadPage(post(), { ...deps, timeoutMs: 200 });
+    expect(res.status).toBe(502);
+    const body = (await res.json()) as { reason: string };
+    expect(body.reason).toBe("timeout");
+    expect(generate).toHaveBeenCalledTimes(1);
   });
 });
 

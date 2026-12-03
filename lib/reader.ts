@@ -112,6 +112,12 @@ export function createGeminiClient(apiKey: string): ReaderClient {
 /** HTTP statuses that mean "this model is not usable for this key", so try the next. */
 const FALLBACK_STATUSES = new Set([400, 403, 404, 429]);
 
+/** Transient server-side statuses: retry the same model once, then move on. */
+const TRANSIENT_STATUSES = new Set([500, 502, 503, 504]);
+
+/** Pause before the single same-model retry. */
+export const RETRY_DELAY_MS = 600;
+
 /** Error carrying only a short, safe description: never message text, bytes or the key. */
 export class ReaderError extends Error {
   constructor(
@@ -138,9 +144,14 @@ function looksLikeModelUnavailable(err: unknown): boolean {
   return /model[^.]{0,80}(not found|not supported|unavailable|does not exist)|not_found/i.test(msg);
 }
 
+export function isTransient(err: unknown): boolean {
+  const status = statusOf(err);
+  return status !== undefined && TRANSIENT_STATUSES.has(status);
+}
+
 export function shouldFallBack(err: unknown): boolean {
   const status = statusOf(err);
-  if (status !== undefined) return FALLBACK_STATUSES.has(status);
+  if (status !== undefined) return FALLBACK_STATUSES.has(status) || TRANSIENT_STATUSES.has(status);
   return looksLikeModelUnavailable(err);
 }
 
@@ -149,6 +160,20 @@ export function safeReason(err: unknown): string {
   const status = statusOf(err);
   if (status !== undefined) return `upstream_${status}`;
   return looksLikeModelUnavailable(err) ? "model_unavailable" : "upstream_error";
+}
+
+/** Resolves after ms, or early when the signal aborts. */
+function sleep(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal.aborted) return resolve();
+    const done = () => {
+      clearTimeout(t);
+      signal.removeEventListener("abort", done);
+      resolve();
+    };
+    const t = setTimeout(done, ms);
+    signal.addEventListener("abort", done);
+  });
 }
 
 export interface ReadResult {
@@ -166,23 +191,33 @@ export async function readPageWithModel(
   signal: AbortSignal,
   mimeType = "image/jpeg",
   models: readonly string[] = READER_MODELS,
+  retryDelayMs = RETRY_DELAY_MS,
 ): Promise<ReadResult> {
   const imageBase64 = Buffer.from(bytes).toString("base64");
   let last: ReaderError | undefined;
   for (const model of models) {
-    try {
-      const text = await client.generateText({
-        model,
-        prompt: PROMPT,
-        imageBase64,
-        mimeType,
-        schema: modelResponseSchema,
-        signal,
-      });
-      return { text, model };
-    } catch (err) {
-      last = new ReaderError(signal.aborted ? "timeout" : safeReason(err), model);
-      if (signal.aborted || !shouldFallBack(err)) throw last;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const text = await client.generateText({
+          model,
+          prompt: PROMPT,
+          imageBase64,
+          mimeType,
+          schema: modelResponseSchema,
+          signal,
+        });
+        return { text, model };
+      } catch (err) {
+        last = new ReaderError(signal.aborted ? "timeout" : safeReason(err), model);
+        if (signal.aborted || !shouldFallBack(err)) throw last;
+        // One quick retry on the same model for transient 5xx, then next model.
+        if (attempt === 0 && isTransient(err)) {
+          await sleep(retryDelayMs, signal);
+          if (signal.aborted) throw new ReaderError("timeout", model);
+          continue;
+        }
+        break;
+      }
     }
   }
   throw last ?? new ReaderError("no_model", undefined);
