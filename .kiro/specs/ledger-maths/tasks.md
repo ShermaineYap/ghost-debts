@@ -22,10 +22,10 @@ Commit after each numbered group. Run `npm test` before each commit.
   - [x] 3.3 Property and unit tests: second save refused with shuffled rows, new ids and re-cased names, store unchanged; different content both save; sample savable again after clearing; clear keeps order and writes once.
     - _Requirements: 5.3, 5.4, 5.6, 9.2 to 9.5_
 
-- [ ] 4. Reconcile
-  - [ ] 4.1 `lib/reconcile.ts`: `netSum`, `applyFix`, `reconcile` with the scoring in the design.
+- [x] 4. Reconcile
+  - [x] 4.1 `lib/reconcile.ts`: `netSum`, `applyFix`, `reconcile` with the scoring in the design.
     - _Requirements: 6.1 to 6.6, 6.8_
-  - [ ] 4.2 Property tests: mismatch iff net differs; difference field; the likely row's fix reconciles; one perturbed row on a consistent page gives a working fix; input not mutated. Unit test pinning the sample page result (net 6465, total 9565, difference 3100).
+  - [x] 4.2 Property tests: mismatch iff net differs; difference field; the likely row's fix reconciles; one perturbed row on a consistent page gives a working fix; input not mutated. Unit test pinning the sample page result (net 6465, total 9565, difference 3100).
     - _Requirements: 6.2, 6.3, 6.5, 6.7, 6.8_
 
 - [ ] 5. Screens
