@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { saveConfirmedPage } from "@/lib/ledger";
+import { loadSample } from "@/lib/sample";
 import { toVerifyRows } from "@/lib/schema";
 import { browserStore } from "@/lib/storage";
 import {
@@ -47,7 +48,20 @@ export default function ScanFlow() {
     return (
       <CaptureStep
         onReady={openVerify}
-        onTrySample={() => setSampleError(null)}
+        onTrySample={async () => {
+          setSampleError(null);
+          const out = await loadSample();
+          if (!out.ok) {
+            setSampleError(out.message);
+            return;
+          }
+          openVerify({
+            reading: out.reading,
+            imageUrl: out.imageUrl,
+            imageAlt: out.imageAlt,
+            isSample: true,
+          });
+        }}
         sampleError={sampleError}
       />
     );
