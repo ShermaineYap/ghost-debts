@@ -1,0 +1,1002 @@
+{
+  "generatedAt": "2026-12-03T17:29:10.794Z",
+  "model": "gemini-3.6-flash",
+  "avgSecondsPerPage": 9.006150008500002,
+  "overall": {
+    "pages": 8,
+    "rows": 66,
+    "missingRows": 0,
+    "extraRows": 1,
+    "amountAccuracy": 0.6060606060606061,
+    "nameAccuracy": 0.8787878787878788,
+    "flagCaptureRate": 1,
+    "wrongFlaggable": 34,
+    "wrongFlagged": 34,
+    "hauntedButRight": 98,
+    "fields": {
+      "name": {
+        "correct": 58,
+        "total": 66
+      },
+      "amount": {
+        "correct": 40,
+        "total": 66
+      },
+      "date": {
+        "correct": 55,
+        "total": 66
+      },
+      "item": {
+        "correct": 62,
+        "total": 66
+      },
+      "isPayment": {
+        "correct": 66,
+        "total": 66
+      }
+    },
+    "totalCheck": {
+      "correct": 0,
+      "total": 1
+    },
+    "poorPages": 8
+  },
+  "pages": [
+    {
+      "page": "page01.jpg",
+      "ok": true,
+      "seconds": 8.143767703,
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 5,
+            "total": 8
+          },
+          "amount": {
+            "correct": 7,
+            "total": 8
+          },
+          "date": {
+            "correct": 8,
+            "total": 8
+          },
+          "item": {
+            "correct": 8,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 4,
+        "wrongFlagged": 4,
+        "hauntedButRight": 12,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 79.35893032947526,
+          "contrast": 112,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "name",
+            "truth": "Kumar",
+            "read": "Kamar",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 4,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 4,
+            "field": "amount",
+            "truth": "3492",
+            "read": "3942",
+            "confidence": 0.85,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 7,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": "page02.jpg",
+      "ok": true,
+      "seconds": 3.173622926,
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 8
+          },
+          "amount": {
+            "correct": 6,
+            "total": 8
+          },
+          "date": {
+            "correct": 8,
+            "total": 8
+          },
+          "item": {
+            "correct": 8,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 2,
+        "wrongFlagged": 2,
+        "hauntedButRight": 14,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 92.1939568238084,
+          "contrast": 121,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "amount",
+            "truth": "4342",
+            "read": "1840",
+            "confidence": 0.85,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 5,
+            "field": "amount",
+            "truth": "2900",
+            "read": "2300",
+            "confidence": 0.95,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": "page03.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (reader_failed upstream_503)",
+      "seconds": null
+    },
+    {
+      "page": "page04.jpg",
+      "ok": true,
+      "seconds": 9.885803437,
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 8
+          },
+          "amount": {
+            "correct": 3,
+            "total": 8
+          },
+          "date": {
+            "correct": 8,
+            "total": 8
+          },
+          "item": {
+            "correct": 7,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 5,
+        "wrongFlagged": 5,
+        "hauntedButRight": 11,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 81.9879072708876,
+          "contrast": 95,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "871",
+            "read": "870",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 4,
+            "field": "item",
+            "truth": "beras 5kg",
+            "read": "beras skg",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 5,
+            "field": "amount",
+            "truth": "2381",
+            "read": "2384",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 6,
+            "field": "amount",
+            "truth": "1939",
+            "read": "3959",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 7,
+            "field": "amount",
+            "truth": "1530",
+            "read": "1550",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 8,
+            "field": "amount",
+            "truth": "1355",
+            "read": "1365",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": "page05.jpg",
+      "ok": true,
+      "seconds": 9.160233773,
+      "score": {
+        "truthRows": 9,
+        "readRows": 9,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 9
+          },
+          "amount": {
+            "correct": 4,
+            "total": 9
+          },
+          "date": {
+            "correct": 6,
+            "total": 9
+          },
+          "item": {
+            "correct": 9,
+            "total": 9
+          },
+          "isPayment": {
+            "correct": 9,
+            "total": 9
+          }
+        },
+        "wrongFlaggable": 6,
+        "wrongFlagged": 6,
+        "hauntedButRight": 12,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 80.56379376976899,
+          "contrast": 111,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "amount",
+            "truth": "117",
+            "read": "110",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "1650",
+            "read": "450",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 5,
+            "field": "amount",
+            "truth": "2600",
+            "read": "1200",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 6,
+            "field": "amount",
+            "truth": "1934",
+            "read": "1450",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 7,
+            "field": "name",
+            "truth": "Devi",
+            "read": "Dan",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 7,
+            "field": "date",
+            "truth": "21/11",
+            "read": "20/11",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 8,
+            "field": "date",
+            "truth": "21/11",
+            "read": "20/11",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 9,
+            "field": "amount",
+            "truth": "1748",
+            "read": "2740",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 9,
+            "field": "date",
+            "truth": "21/11",
+            "read": "20/11",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "page": "page06.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (bad_reading)",
+      "seconds": null
+    },
+    {
+      "page": "page07.jpg",
+      "ok": true,
+      "seconds": 20.322235502,
+      "score": {
+        "truthRows": 11,
+        "readRows": 11,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 11,
+            "total": 11
+          },
+          "amount": {
+            "correct": 11,
+            "total": 11
+          },
+          "date": {
+            "correct": 11,
+            "total": 11
+          },
+          "item": {
+            "correct": 10,
+            "total": 11
+          },
+          "isPayment": {
+            "correct": 11,
+            "total": 11
+          }
+        },
+        "wrongFlaggable": 0,
+        "wrongFlagged": 0,
+        "hauntedButRight": 22,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 100.75174232189718,
+          "contrast": 115,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 6,
+            "field": "item",
+            "truth": "sardin",
+            "read": "cardin",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "page": "page08.jpg",
+      "ok": true,
+      "seconds": 8.356735804000003,
+      "score": {
+        "truthRows": 7,
+        "readRows": 7,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 6,
+            "total": 7
+          },
+          "amount": {
+            "correct": 4,
+            "total": 7
+          },
+          "date": {
+            "correct": 7,
+            "total": 7
+          },
+          "item": {
+            "correct": 7,
+            "total": 7
+          },
+          "isPayment": {
+            "correct": 7,
+            "total": 7
+          }
+        },
+        "wrongFlaggable": 4,
+        "wrongFlagged": 4,
+        "hauntedButRight": 10,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 77.24221855754453,
+          "contrast": 107,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "2000",
+            "read": "120",
+            "confidence": 0.95,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution",
+              "amount_mismatch"
+            ]
+          },
+          {
+            "row": 3,
+            "field": "name",
+            "truth": "Zul",
+            "read": "Ali",
+            "confidence": 0.85,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "700",
+            "read": "70",
+            "confidence": 0.7,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution",
+              "amount_unclear",
+              "low_confidence"
+            ]
+          },
+          {
+            "row": 4,
+            "field": "amount",
+            "truth": "3383",
+            "read": "850",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": "page09.jpg",
+      "ok": true,
+      "seconds": 7.420344633000001,
+      "score": {
+        "truthRows": 8,
+        "readRows": 9,
+        "missingRows": 0,
+        "extraRows": 1,
+        "fields": {
+          "name": {
+            "correct": 5,
+            "total": 8
+          },
+          "amount": {
+            "correct": 2,
+            "total": 8
+          },
+          "date": {
+            "correct": 0,
+            "total": 8
+          },
+          "item": {
+            "correct": 7,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 9,
+        "wrongFlagged": 9,
+        "hauntedButRight": 7,
+        "totalCheck": {
+          "truthSen": 309,
+          "readSen": 305,
+          "correct": false
+        },
+        "quality": {
+          "sharpness": 75.19008312690511,
+          "contrast": 104,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "amount",
+            "truth": "1500",
+            "read": "1000",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution",
+              "amount_unclear"
+            ]
+          },
+          {
+            "row": 1,
+            "field": "date",
+            "truth": "7/11",
+            "read": "1/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "963",
+            "read": "960",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 2,
+            "field": "date",
+            "truth": "7/11",
+            "read": "2/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 3,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "316",
+            "read": "560",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 3,
+            "field": "date",
+            "truth": "7/11",
+            "read": "2/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 4,
+            "field": "amount",
+            "truth": "1000",
+            "read": "600",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution",
+              "amount_unclear"
+            ]
+          },
+          {
+            "row": 4,
+            "field": "date",
+            "truth": "8/11",
+            "read": "2/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 5,
+            "field": "date",
+            "truth": "8/11",
+            "read": "2/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 6,
+            "field": "date",
+            "truth": "8/11",
+            "read": "3/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 7,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 7,
+            "field": "amount",
+            "truth": "1430",
+            "read": "450",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 7,
+            "field": "date",
+            "truth": "9/11",
+            "read": "4/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 7,
+            "field": "item",
+            "truth": "maggi",
+            "read": "maggie",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 8,
+            "field": "name",
+            "truth": "Pak Mail",
+            "read": "Pak Mat",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 8,
+            "field": "amount",
+            "truth": "850",
+            "read": "840",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 8,
+            "field": "date",
+            "truth": "9/11",
+            "read": "4/1",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "page": "page10.jpg",
+      "ok": true,
+      "seconds": 5.586456290000002,
+      "score": {
+        "truthRows": 7,
+        "readRows": 7,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 7,
+            "total": 7
+          },
+          "amount": {
+            "correct": 3,
+            "total": 7
+          },
+          "date": {
+            "correct": 7,
+            "total": 7
+          },
+          "item": {
+            "correct": 6,
+            "total": 7
+          },
+          "isPayment": {
+            "correct": 7,
+            "total": 7
+          }
+        },
+        "wrongFlaggable": 4,
+        "wrongFlagged": 4,
+        "hauntedButRight": 10,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 77.52329292952311,
+          "contrast": 95,
+          "longSide": 797,
+          "poor": true,
+          "reasons": [
+            "low_contrast",
+            "low_resolution"
+          ]
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "item",
+            "truth": "beras 5kg",
+            "read": "beras sky",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 2,
+            "field": "amount",
+            "truth": "950",
+            "read": "940",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 3,
+            "field": "amount",
+            "truth": "2273",
+            "read": "2275",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 5,
+            "field": "amount",
+            "truth": "3440",
+            "read": "1440",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          },
+          {
+            "row": 6,
+            "field": "amount",
+            "truth": "1050",
+            "read": "1060",
+            "confidence": 0.9,
+            "flagged": true,
+            "reasons": [
+              "low_contrast",
+              "low_resolution"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

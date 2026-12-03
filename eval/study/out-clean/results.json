@@ -1,0 +1,294 @@
+{
+  "generatedAt": "2026-12-03T17:30:26.931Z",
+  "model": "gemini-3.6-flash",
+  "avgSecondsPerPage": 5.805932467500001,
+  "overall": {
+    "pages": 4,
+    "rows": 35,
+    "missingRows": 0,
+    "extraRows": 0,
+    "amountAccuracy": 1,
+    "nameAccuracy": 1,
+    "flagCaptureRate": null,
+    "wrongFlaggable": 0,
+    "wrongFlagged": 0,
+    "hauntedButRight": 3,
+    "fields": {
+      "name": {
+        "correct": 35,
+        "total": 35
+      },
+      "amount": {
+        "correct": 35,
+        "total": 35
+      },
+      "date": {
+        "correct": 32,
+        "total": 35
+      },
+      "item": {
+        "correct": 35,
+        "total": 35
+      },
+      "isPayment": {
+        "correct": 35,
+        "total": 35
+      }
+    },
+    "totalCheck": {
+      "correct": 1,
+      "total": 1
+    },
+    "poorPages": 0
+  },
+  "pages": [
+    {
+      "page": "page01.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (reader_failed attempt_timeout)",
+      "seconds": null
+    },
+    {
+      "page": "page02.jpg",
+      "ok": true,
+      "seconds": 9.327855613,
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 8
+          },
+          "amount": {
+            "correct": 8,
+            "total": 8
+          },
+          "date": {
+            "correct": 8,
+            "total": 8
+          },
+          "item": {
+            "correct": 8,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 0,
+        "wrongFlagged": 0,
+        "hauntedButRight": 1,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 139.21981830108822,
+          "contrast": 185,
+          "longSide": 1450,
+          "poor": false,
+          "reasons": []
+        },
+        "wrongCells": []
+      }
+    },
+    {
+      "page": "page03.jpg",
+      "ok": true,
+      "seconds": 8.834073217,
+      "score": {
+        "truthRows": 10,
+        "readRows": 10,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 10,
+            "total": 10
+          },
+          "amount": {
+            "correct": 10,
+            "total": 10
+          },
+          "date": {
+            "correct": 10,
+            "total": 10
+          },
+          "item": {
+            "correct": 10,
+            "total": 10
+          },
+          "isPayment": {
+            "correct": 10,
+            "total": 10
+          }
+        },
+        "wrongFlaggable": 0,
+        "wrongFlagged": 0,
+        "hauntedButRight": 2,
+        "totalCheck": {
+          "truthSen": 8390,
+          "readSen": 8390,
+          "correct": true
+        },
+        "quality": {
+          "sharpness": 346.4435053184887,
+          "contrast": 193,
+          "longSide": 1450,
+          "poor": false,
+          "reasons": []
+        },
+        "wrongCells": []
+      }
+    },
+    {
+      "page": "page04.jpg",
+      "ok": true,
+      "seconds": 2.5831546460000028,
+      "score": {
+        "truthRows": 8,
+        "readRows": 8,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 8,
+            "total": 8
+          },
+          "amount": {
+            "correct": 8,
+            "total": 8
+          },
+          "date": {
+            "correct": 5,
+            "total": 8
+          },
+          "item": {
+            "correct": 8,
+            "total": 8
+          },
+          "isPayment": {
+            "correct": 8,
+            "total": 8
+          }
+        },
+        "wrongFlaggable": 0,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 462.2092893631075,
+          "contrast": 195,
+          "longSide": 1450,
+          "poor": false,
+          "reasons": []
+        },
+        "wrongCells": [
+          {
+            "row": 1,
+            "field": "date",
+            "truth": "21/11",
+            "read": "",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 4,
+            "field": "date",
+            "truth": "22/11",
+            "read": "21/11",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          },
+          {
+            "row": 7,
+            "field": "date",
+            "truth": "23/11",
+            "read": "22/11",
+            "confidence": null,
+            "flagged": false,
+            "reasons": []
+          }
+        ]
+      }
+    },
+    {
+      "page": "page05.jpg",
+      "ok": true,
+      "seconds": 2.478646393999999,
+      "score": {
+        "truthRows": 9,
+        "readRows": 9,
+        "missingRows": 0,
+        "extraRows": 0,
+        "fields": {
+          "name": {
+            "correct": 9,
+            "total": 9
+          },
+          "amount": {
+            "correct": 9,
+            "total": 9
+          },
+          "date": {
+            "correct": 9,
+            "total": 9
+          },
+          "item": {
+            "correct": 9,
+            "total": 9
+          },
+          "isPayment": {
+            "correct": 9,
+            "total": 9
+          }
+        },
+        "wrongFlaggable": 0,
+        "wrongFlagged": 0,
+        "hauntedButRight": 0,
+        "totalCheck": null,
+        "quality": {
+          "sharpness": 139.25855145474836,
+          "contrast": 194,
+          "longSide": 1450,
+          "poor": false,
+          "reasons": []
+        },
+        "wrongCells": []
+      }
+    },
+    {
+      "page": "page06.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (reader_failed attempt_timeout)",
+      "seconds": null
+    },
+    {
+      "page": "page07.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (reader_failed upstream_503)",
+      "seconds": null
+    },
+    {
+      "page": "page08.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (reader_failed attempt_timeout)",
+      "seconds": null
+    },
+    {
+      "page": "page09.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (bad_reading)",
+      "seconds": null
+    },
+    {
+      "page": "page10.jpg",
+      "ok": false,
+      "error": "read failed: endpoint returned 502 (reader_failed attempt_timeout)",
+      "seconds": null
+    }
+  ]
+}
