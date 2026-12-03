@@ -19,7 +19,7 @@ The Read_Route is the only server code. All state lives in the browser. The rout
 
 | Decision | Choice | Reason |
 |---|---|---|
-| Model | `gemini-2.5-flash` via `@google/genai`, name held in one constant `READER_MODEL`. | Steering asks for a Flash model. One constant makes it easy to change. Check the current model name when implementing. |
+| Model | `gemini-3.8-flash` via `@google/genai` 3.7, name held in one constant `READER_MODEL`. | Steering asks for a Flash model. One constant makes it easy to change. |
 | Structured output | `responseMimeType: "application/json"` plus `responseSchema`, then zod parse. | The model schema nudges the output. Zod is the real gate (steering). |
 | Request body | Raw image bytes (`Content-Type: image/jpeg`) rather than multipart. | Fewer parsing paths, easy size check from `request.arrayBuffer()`. |
 | Confidence naming | `nameConfidence`, `amountConfidence` | Two flat fields match the request wording. |
