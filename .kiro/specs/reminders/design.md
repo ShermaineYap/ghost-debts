@@ -19,7 +19,7 @@ The app builds a URL. The owner taps a normal link; WhatsApp does the rest. No n
 | Amount format in text | `formatRm` output, `RM 45.50` | One formatter for the whole app, and the property "text contains the formatted balance" is exact. The steering example writes `RM45.50`; the space is the only difference. |
 | Wording | Neutral: "Baki hutang di kedai kami setakat ini ialah RM 45.50" | The steering example says "akak", which fits only some names. Neutral wording is polite for any name. The owner edits the draft anyway. |
 | Shop name | Not in the draft. "dari kedai kami" / "from our shop". | The app stores no shop profile. Adding one is out of scope. |
-| Encoding | `encodeURIComponent(text.toWellFormed())`, then percent-encode `! ' ( ) *` too | `encodeURIComponent` leaves those five unescaped and throws on lone surrogates. Requirement 4.2 and 4.3 ask for neither. |
+| Encoding | `encodeURIComponent` after replacing lone surrogates with U+FFFD (regex; `toWellFormed` is missing on older Android WebViews), then percent-encode `! ' ( ) *` too | `encodeURIComponent` leaves those five unescaped and throws on lone surrogates. Requirement 4.2 and 4.3 ask for neither. |
 | Phone | Optional, typed per reminder, not stored. Malaysia (`60`) assumed for numbers starting `0`. | Privacy. No contact data model. |
 | Open action | An `<a href target="_blank" rel="noopener noreferrer">` | Plain navigation by the owner; no script opens it. Disabled state is a `<span aria-disabled>` styled as a button, not a link. |
 | Page route | `app/customer/[id]/page.tsx` renders a client component that uses `useParams`. | The project sets `cacheComponents`; the data lives in localStorage, so there is nothing for the server to render. |

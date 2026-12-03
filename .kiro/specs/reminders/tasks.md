@@ -2,10 +2,10 @@
 
 Depends on `ledger-maths` tasks 1 to 2. Commit after each numbered group. Run `npm test` before each commit.
 
-- [ ] 1. Reminder builder
-  - [ ] 1.1 `lib/reminder.ts`: `buildReminderText` (ms default, en), `normalizePhone`, `encodeWaText`, `buildWhatsAppLink`.
+- [x] 1. Reminder builder
+  - [x] 1.1 `lib/reminder.ts`: `buildReminderText` (ms default, en), `normalizePhone`, `encodeWaText`, `buildWhatsAppLink`.
     - _Requirements: 2.1 to 2.6, 4.1 to 4.6_
-  - [ ] 1.2 Property tests: text contains formatted balance and name; link is a valid `wa.me` URL with and without phone; encoded part has no unencoded characters and decodes back. Example tests for draft shape, forbidden words, phone table, empty-phone link, `RangeError`.
+  - [x] 1.2 Property tests: text contains formatted balance and name; link is a valid `wa.me` URL with and without phone; encoded part has no unencoded characters and decodes back. Example tests for draft shape, forbidden words, phone table, empty-phone link, `RangeError`.
     - _Requirements: 7.1 to 7.4_
 
 - [ ] 2. Customer page
