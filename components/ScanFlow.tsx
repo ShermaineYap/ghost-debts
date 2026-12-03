@@ -81,7 +81,7 @@ export default function ScanFlow() {
           Scan another page
         </button>
         <Link href="/" className="inline-flex min-h-11 items-center text-violet-200 underline">
-          Back home
+          See your ledger
         </Link>
       </section>
     );
@@ -94,6 +94,7 @@ export default function ScanFlow() {
     <RowVerifier
       state={state}
       isSample={page.isSample}
+      pageTotalSen={page.reading.pageTotalSen}
       imageUrl={page.imageUrl}
       imageAlt={page.imageAlt}
       saveError={saveError}
@@ -116,6 +117,8 @@ export default function ScanFlow() {
         if (result.ok) {
           setSaveError(null);
           setStage({ name: "saved", count: result.saved });
+        } else if (result.reason === "duplicate") {
+          setSaveError("This page is already in your ledger. Nothing was saved.");
         } else if (result.reason === "unresolved") {
           setSaveError("Some cells still need checking. Nothing was saved.");
         } else {

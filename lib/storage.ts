@@ -91,19 +91,22 @@ export type PagesResult =
   | { ok: true; pages: StoredPage[] }
   | { ok: false };
 
-/** Never reports corrupt data as empty, so a later write cannot wipe it. */
-export function readPages(store: KeyValueStore | null): PagesResult {
-  if (!store) return { ok: false };
-  let raw: string | null;
-  try {
-    raw = store.getItem(KEYS.pages);
-  } catch {
-    return { ok: false };
-  }
+/** Parses the raw stored string. Never reports corrupt data as empty, so a later write cannot wipe it. */
+export function parsePages(raw: string | null): PagesResult {
   if (raw === null) return { ok: true, pages: [] };
   try {
     const parsed = z.array(storedPageSchema).safeParse(JSON.parse(raw));
     return parsed.success ? { ok: true, pages: parsed.data } : { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
+/** Never reports corrupt data as empty, so a later write cannot wipe it. */
+export function readPages(store: KeyValueStore | null): PagesResult {
+  if (!store) return { ok: false };
+  try {
+    return parsePages(store.getItem(KEYS.pages));
   } catch {
     return { ok: false };
   }

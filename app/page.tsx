@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LedgerHome from "@/components/LedgerHome";
 
 export default function Home() {
   return (
@@ -8,12 +8,7 @@ export default function Home() {
         Snap a page of your credit notebook. Anything the reader is unsure
         about haunts the page until you confirm it.
       </p>
-      <Link
-        href="/scan"
-        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-violet-500 px-5 py-3 font-medium text-white"
-      >
-        Snap a page
-      </Link>
+      <LedgerHome />
     </main>
   );
 }

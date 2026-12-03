@@ -28,10 +28,10 @@ Commit after each numbered group. Run `npm test` before each commit.
   - [x] 4.2 Property tests: mismatch iff net differs; difference field; the likely row's fix reconciles; one perturbed row on a consistent page gives a working fix; input not mutated. Unit test pinning the sample page result (net 6465, total 9565, difference 3100).
     - _Requirements: 6.2, 6.3, 6.5, 6.7, 6.8_
 
-- [ ] 5. Screens
-  - [ ] 5.1 `components/ReconcileCard.tsx` and wire into `RowVerifier` and `ScanFlow` (pass `pageTotalSen`, show duplicate message).
+- [x] 5. Screens
+  - [x] 5.1 `components/ReconcileCard.tsx` and wire into `RowVerifier` and `ScanFlow` (pass `pageTotalSen`, show duplicate message).
     - _Requirements: 5.5, 7.1 to 7.7_
-  - [ ] 5.2 `components/LedgerHome.tsx` and use it in `app/page.tsx`: owing list with total, "Laid to rest", empty state, unreadable state, Snap a page, Clear sample pages with confirm.
+  - [x] 5.2 `components/LedgerHome.tsx` and use it in `app/page.tsx`: owing list with total, "Laid to rest", empty state, unreadable state, Snap a page, Clear sample pages with confirm.
     - _Requirements: 8.1 to 8.7, 9.1, 9.6_
 
 - [ ] 6. Checks

@@ -4,11 +4,15 @@ import { cellKey, unresolvedCells } from "@/lib/haunt";
 import { formatRm } from "@/lib/money";
 import type { VerifyState } from "@/lib/verifyState";
 import { isHaunted } from "@/lib/haunt";
+import { reconcile } from "@/lib/reconcile";
 import HauntedCell from "./HauntedCell";
+import ReconcileCard from "./ReconcileCard";
 
 export interface RowVerifierProps {
   state: VerifyState;
   isSample: boolean;
+  /** The total written on the page, if any. */
+  pageTotalSen: number | null;
   imageUrl: string;
   imageAlt: string;
   saveError: string | null;
@@ -26,6 +30,7 @@ const btn =
 export default function RowVerifier({
   state,
   isSample,
+  pageTotalSen,
   imageUrl,
   imageAlt,
   saveError,
@@ -39,6 +44,8 @@ export default function RowVerifier({
   const left = unresolvedCells(state.rows, state.resolved).length;
   const empty = state.rows.length === 0;
   const blocked = left > 0 || empty;
+  const reconciled = reconcile(state.rows, pageTotalSen);
+  const likelyId = reconciled.status === "mismatch" ? reconciled.likely?.rowId : undefined;
 
   return (
     <section className="flex flex-col gap-4 pb-40">
@@ -59,17 +66,24 @@ export default function RowVerifier({
         before you can save.
       </p>
 
+      <ReconcileCard result={reconciled} rows={state.rows} />
+
       <ul className="flex flex-col gap-4">
-        {state.rows.map((row) => {
+        {state.rows.map((row, index) => {
           const nameKey = cellKey(row.id, "name");
           const amountKey = cellKey(row.id, "amount");
           return (
             <li key={row.id} className="flex flex-col gap-3 rounded-xl border border-zinc-600 p-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-200">
                 <span>
-                  {row.date ?? "No date"}
+                  Row {index + 1} · {row.date ?? "No date"}
                   {row.item ? ` · ${row.item}` : ""}
                 </span>
+                {row.id === likelyId && (
+                  <span className="rounded border border-amber-300 px-2 py-1 text-xs font-bold text-amber-200">
+                    ⚠ Check this row first
+                  </span>
+                )}
                 <span
                   className={`rounded px-2 py-1 text-xs font-bold ${
                     row.isPayment ? "bg-emerald-300 text-black" : "bg-zinc-200 text-black"
