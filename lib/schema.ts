@@ -9,11 +9,24 @@ export const rowSchema = z.object({
   isPayment: z.boolean(),
   nameConfidence: z.number().min(0).max(1),
   amountConfidence: z.number().min(0).max(1),
+  /** The amount exactly as written, before conversion. Absent in demo and older readings. */
+  rawAmount: z.string().optional(),
+  /** The name exactly as written. Absent in demo and older readings. */
+  rawName: z.string().optional(),
 });
 
 /** What the model returns for one page. */
 export const readingSchema = z.object({
   rows: z.array(rowSchema),
+  pageTotalSen: z.int().nonnegative().nullable(),
+});
+
+/**
+ * A live model reading: every row must carry its raw text, so the
+ * cross-check in `hauntReasons` can never be skipped by a missing field.
+ */
+export const liveReadingSchema = z.object({
+  rows: z.array(rowSchema.extend({ rawAmount: z.string(), rawName: z.string() })),
   pageTotalSen: z.int().nonnegative().nullable(),
 });
 

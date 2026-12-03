@@ -1,0 +1,28 @@
+# Implementation plan: silent-misreads
+
+- [ ] 1. Photo quality
+  - [ ] 1.1 Write `lib/quality.ts` (`rgbaToGray`, `scoreQuality`, thresholds).
+    - _Requirements: 2.2, 2.3_
+  - [ ] 1.2 Property and example tests in `tests/quality.test.ts`.
+    - _Requirements: P5_
+  - [ ] 1.3 Measure the study pages with `jpeg-js` and record the numbers and thresholds here.
+- [ ] 2. Combined haunt rule and schema
+  - [ ] 2.1 Add `rawAmount`, `rawName` to the schema (`liveReadingSchema` requires them).
+    - _Requirements: 2.6, 2.13_
+  - [ ] 2.2 Write `hauntReasons`, `isCellHaunted`, `reasonLabel`; make `hauntedCells`, `canSave` take quality.
+    - _Requirements: 2.5, 2.7 to 2.11, 3.1_
+  - [ ] 2.3 Property tests P1 to P4.
+- [ ] 3. Reader, route and client
+  - [ ] 3.1 Prompt and response schema ask for raw text; route validates with `liveReadingSchema`; update route tests.
+    - _Requirements: 2.6, 2.13, 3.3, 3.6_
+  - [ ] 3.2 Client computes quality from the canvas; carry it through `ReadyPage` and `VerifyState`; save guard uses it.
+    - _Requirements: 2.1, 3.4, 3.5_
+  - [ ] 3.3 UI: poor-photo notice and reasons on haunted cells.
+    - _Requirements: 2.4, 2.12_
+- [ ] 4. Eval
+  - [ ] 4.1 `eval/score.ts` uses `hauntReasons` with quality; `eval/run-eval.ts` decodes JPEGs with `jpeg-js`.
+    - _Requirements: 2.14_
+  - [ ] 4.2 `EVAL_ENDPOINT` option; document in `eval/README.md`.
+    - _Requirements: 2.15_
+  - [ ] 4.3 Offline check on the hard set: how many wrong cells the quality signal alone haunts (no key needed for the quality part).
+- [ ] 5. Final check: `npm test`, `npm run lint`, `npm run build`.
